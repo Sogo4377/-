@@ -543,10 +543,10 @@
 
   /* Action Dock */
   .dock {
-    padding: 10px;
+    padding: 10px 8px;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 8px;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
   }
 
   .dock-btn {
@@ -790,19 +790,23 @@
   <nav class="glass dock">
     <button class="dock-btn" id="btnFeed">
       <span class="dock-emoji">🍔</span>
-      <span class="dock-label">밥 먹이기</span>
+      <span class="dock-label">밥</span>
     </button>
     <button class="dock-btn" id="btnPlay">
       <span class="dock-emoji">🕹️</span>
-      <span class="dock-label">놀아주기</span>
+      <span class="dock-label">놀기</span>
+    </button>
+    <button class="dock-btn" id="btnStudy">
+      <span class="dock-emoji">📚</span>
+      <span class="dock-label">공부</span>
     </button>
     <button class="dock-btn" id="btnWork">
       <span class="dock-emoji">💼</span>
-      <span class="dock-label" id="workLabel">알바하기</span>
+      <span class="dock-label" id="workLabel">알바</span>
     </button>
     <button class="dock-btn" id="btnSleep">
       <span class="dock-emoji">🌙</span>
-      <span class="dock-label" id="sleepLabel">낮잠 자기</span>
+      <span class="dock-label" id="sleepLabel">낮잠</span>
     </button>
   </nav>
 </div>
@@ -973,8 +977,16 @@
   const barEnergy = document.getElementById('barEnergy');
   const valEnergy = document.getElementById('valEnergy');
 
+  const STUDIES = [
+    { emoji: '📐', name: '수학 문제집 풀기', energy: 12, fun: -6, coins: 25, xp: 50, desc: '에너지 -12 · XP +50 · +25코인', line: '부채꼴 호의 길이 공식 완벽 마스터! 📐' },
+    { emoji: '📖', name: '영단어 50개 암기', energy: 8, fun: -4, coins: 18, xp: 35, desc: '에너지 -8 · XP +35 · +18코인', line: '단어 외우니까 뇌가 커지는 기분 📖' },
+    { emoji: '⚡', name: 'ESP32 코딩 공부', energy: 15, fun: 8, coins: 40, xp: 65, desc: '에너지 -15 · XP +65 · +40코인', line: '에러 없이 한 번에 컴파일 떴다!! ⚡' },
+    { emoji: '🫣', name: '책 펴고 몰래 딴짓', energy: 6, fun: 26, coins: 0, xp: 20, risk: { rate: 0.55, winCoins: 50, winHunger: 0, fine: 60, winLine: '안 걸리고 몰래 놀기 성공! 개꿀 🫣', loseLine: '책만 펴놓은 거 딱 걸려서 용돈 압수 -60코인 😭' }, desc: '성공(55%) +50코인 · 실패 시 -60코인', line: '' }
+  ];
+
   const btnFeed = document.getElementById('btnFeed');
   const btnPlay = document.getElementById('btnPlay');
+  const btnStudy = document.getElementById('btnStudy');
   const btnWork = document.getElementById('btnWork');
   const workLabel = document.getElementById('workLabel');
   const btnSleep = document.getElementById('btnSleep');
@@ -1081,21 +1093,21 @@
       stage.classList.add('sleeping');
       charSprite.classList.add('anim-sleep');
       btnSleep.classList.add('active');
-      sleepLabel.textContent = '일어나기';
+      sleepLabel.textContent = '기상';
     } else {
       stage.classList.remove('sleeping');
       charSprite.classList.remove('anim-sleep');
       btnSleep.classList.remove('active');
-      sleepLabel.textContent = '낮잠 자기';
+      sleepLabel.textContent = '낮잠';
     }
 
     if (state.jobId) {
       btnWork.classList.add('active');
       const rem = Math.max(0, Math.ceil((state.jobEnd - Date.now()) / 1000));
-      workLabel.textContent = rem <= 0 ? '시급 받기!' : '알바 중';
+      workLabel.textContent = rem <= 0 ? '정산!' : '알바중';
     } else {
       btnWork.classList.remove('active');
-      workLabel.textContent = '알바하기';
+      workLabel.textContent = '알바';
     }
 
     updateMood();
@@ -1197,6 +1209,22 @@
           <div class="item-desc">${item.desc}</div>
         `;
         btn.addEventListener('click', () => handlePlay(item));
+        sheetGrid.appendChild(btn);
+      });
+    } else if (mode === 'study') {
+      sheetTitle.textContent = '📚 공부하기 (XP 대폭 상승!)';
+      STUDIES.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'item-card';
+        btn.innerHTML = `
+          <div class="item-top">
+            <span class="item-emoji">${item.emoji}</span>
+            <span class="item-cost earn">+XP ${item.xp}</span>
+          </div>
+          <div class="item-name">${item.name}</div>
+          <div class="item-desc">${item.desc}</div>
+        `;
+        btn.addEventListener('click', () => handleStudy(item));
         sheetGrid.appendChild(btn);
       });
     } else if (mode === 'work') {
@@ -1446,8 +1474,51 @@
     render();
   }
 
+  function handleStudy(item) {
+    if (state.energy < item.energy) {
+      setSpeech('졸려서 공부가 안 돼... 낮잠 자고 오자 🥱');
+      closeSheet();
+      return;
+    }
+    wakeUpIfSleeping();
+    state.energy = clamp(state.energy - item.energy, 0, 100);
+    state.fun = clamp(state.fun + item.fun, 0, 100);
+    state.actions += 1;
+    closeSheet();
+
+    if (item.risk) {
+      const win = Math.random() < item.risk.rate;
+      if (win) {
+        state.coins += item.risk.winCoins;
+        addXP(item.xp);
+        playCharAnim('anim-happy');
+        spawnParticle(`🫣 +${item.risk.winCoins}`, '#16a34a', 0, -8);
+        setSpeech(item.risk.winLine);
+      } else {
+        const actualFine = Math.min(state.coins, item.risk.fine);
+        state.coins = Math.max(0, state.coins - item.risk.fine);
+        playCharAnim('anim-shake');
+        spawnParticle(`🚨 -${actualFine}`, '#ff3b30', 0, -8);
+        setSpeech(item.risk.loseLine);
+      }
+      saveState(['lv', 'xp', 'fun', 'energy', 'coins', 'actions', 'sleeping']);
+      render();
+      return;
+    }
+
+    state.coins += item.coins;
+    addXP(item.xp);
+    playCharAnim('anim-jump');
+    spawnParticle(`📚 XP+${item.xp}`, '#007aff', -20, 4);
+    spawnParticle(`🪙 +${item.coins}`, '#16a34a', 24, -8);
+    setSpeech(item.line);
+    saveState(['lv', 'xp', 'fun', 'energy', 'coins', 'actions', 'sleeping']);
+    render();
+  }
+
   btnFeed.addEventListener('click', () => openSheet('feed'));
   btnPlay.addEventListener('click', () => openSheet('play'));
+  btnStudy.addEventListener('click', () => openSheet('study'));
   btnWork.addEventListener('click', () => {
     if (state.jobId) {
       if (!claimFinishedJobIfReady()) {
