@@ -1,0 +1,1471 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>정태연 키우기</title>
+<style>
+  :root {
+    --spring: cubic-bezier(0.22, 1, 0.36, 1);
+    --bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --bg-base: #eef2f9;
+    --blob-1: rgba(96, 165, 250, 0.42);
+    --blob-2: rgba(192, 132, 252, 0.35);
+    --blob-3: rgba(251, 146, 60, 0.25);
+
+    --glass-bg: rgba(255, 255, 255, 0.58);
+    --glass-bg-strong: rgba(255, 255, 255, 0.76);
+    --glass-border: rgba(255, 255, 255, 0.68);
+    --glass-shadow: 0 12px 36px rgba(15, 23, 42, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+    --text-primary: #111827;
+    --text-secondary: #4b5563;
+    --text-muted: #6b7280;
+
+    --accent-blue: #007aff;
+    --accent-green: #34c759;
+    --accent-orange: #ff9500;
+    --accent-pink: #ff2d55;
+    --accent-purple: #af52de;
+
+    --track-bg: rgba(17, 24, 39, 0.08);
+    --sheet-overlay: rgba(15, 23, 42, 0.26);
+    --card-item-bg: rgba(255, 255, 255, 0.62);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg-base: #0a0c12;
+      --blob-1: rgba(37, 99, 235, 0.32);
+      --blob-2: rgba(147, 51, 234, 0.28);
+      --blob-3: rgba(236, 72, 153, 0.2);
+
+      --glass-bg: rgba(28, 30, 38, 0.62);
+      --glass-bg-strong: rgba(36, 39, 50, 0.82);
+      --glass-border: rgba(255, 255, 255, 0.14);
+      --glass-shadow: 0 16px 40px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+
+      --text-primary: #f9fafb;
+      --text-secondary: #d1d5db;
+      --text-muted: #9ca3af;
+
+      --track-bg: rgba(255, 255, 255, 0.12);
+      --sheet-overlay: rgba(0, 0, 0, 0.52);
+      --card-item-bg: rgba(255, 255, 255, 0.08);
+    }
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+    user-select: none;
+  }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    min-height: 100dvh;
+    background: var(--bg-base);
+    color: var(--text-primary);
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* Animated Apple-style Mesh Background */
+  .ambient-bg {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+  }
+  .blob {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    opacity: 0.9;
+    will-change: transform;
+  }
+  .blob-1 {
+    width: 340px;
+    height: 340px;
+    background: var(--blob-1);
+    top: -80px;
+    left: -60px;
+    animation: drift1 16s ease-in-out infinite alternate;
+  }
+  .blob-2 {
+    width: 320px;
+    height: 320px;
+    background: var(--blob-2);
+    top: 30%;
+    right: -90px;
+    animation: drift2 20s ease-in-out infinite alternate;
+  }
+  .blob-3 {
+    width: 300px;
+    height: 300px;
+    background: var(--blob-3);
+    bottom: -60px;
+    left: 15%;
+    animation: drift3 18s ease-in-out infinite alternate;
+  }
+
+  @keyframes drift1 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(45px, 60px) scale(1.15); }
+  }
+  @keyframes drift2 {
+    from { transform: translate(0, 0) scale(1.05); }
+    to { transform: translate(-50px, -40px) scale(0.92); }
+  }
+  @keyframes drift3 {
+    from { transform: translate(0, 0) scale(1); }
+    to { transform: translate(35px, -55px) scale(1.12); }
+  }
+
+  /* Main App Container */
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 480px;
+    margin: 0 auto;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    padding: calc(14px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
+    gap: 14px;
+  }
+
+  @media (min-width: 768px) {
+    .app {
+      max-width: 540px;
+      padding-top: 28px;
+      padding-bottom: 32px;
+      justify-content: center;
+    }
+  }
+
+  /* Frosted Glass Card */
+  .glass {
+    background: var(--glass-bg);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--glass-shadow);
+    border-radius: 28px;
+  }
+
+  /* Header HUD */
+  .hud {
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    transition: transform 0.3s var(--spring);
+  }
+
+  .hud-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .profile-badge {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .lv-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 5px 11px;
+    border-radius: 9999px;
+    background: linear-gradient(135deg, #007aff, #5856d6);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 122, 255, 0.3);
+    white-space: nowrap;
+    transition: transform 0.35s var(--bounce);
+  }
+  .lv-pill.pop {
+    transform: scale(1.18);
+  }
+
+  .name-wrap {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+  .char-name {
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .char-title {
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .coin-pill {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: var(--card-item-bg);
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-variant-numeric: tabular-nums;
+    transition: transform 0.3s var(--bounce);
+  }
+  .coin-pill.bump {
+    transform: scale(1.12);
+  }
+
+  .xp-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .xp-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+  .xp-track {
+    flex: 1;
+    height: 8px;
+    border-radius: 9999px;
+    background: var(--track-bg);
+    overflow: hidden;
+  }
+  .xp-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 9999px;
+    background: linear-gradient(90deg, #007aff, #38bdf8);
+    transition: width 0.65s var(--spring);
+  }
+
+  /* Character Stage */
+  .stage {
+    flex: 1;
+    min-height: 310px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 18px 20px;
+    overflow: hidden;
+    transition: background 0.6s var(--spring);
+  }
+
+  .stage.sleeping {
+    background: rgba(15, 23, 42, 0.36);
+  }
+
+  .mood-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 2;
+  }
+
+  .mood-chip {
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    background: var(--card-item-bg);
+    border: 1px solid var(--glass-border);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.35s var(--spring);
+  }
+
+  .day-chip {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text-muted);
+    padding: 5px 10px;
+    border-radius: 9999px;
+    background: var(--card-item-bg);
+  }
+
+  /* Speech Bubble */
+  .speech {
+    position: relative;
+    max-width: 88%;
+    padding: 10px 16px;
+    border-radius: 20px;
+    background: var(--glass-bg-strong);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    font-size: 13.5px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.4;
+    z-index: 3;
+    transform-origin: bottom center;
+    transition: transform 0.4s var(--bounce), opacity 0.3s ease;
+  }
+  .speech.pop {
+    animation: speechPop 0.42s var(--bounce);
+  }
+  @keyframes speechPop {
+    0% { transform: scale(0.86) translateY(6px); opacity: 0.4; }
+    100% { transform: scale(1) translateY(0); opacity: 1; }
+  }
+
+  /* Character Wrapper & Animations */
+  .char-arena {
+    position: relative;
+    width: 170px;
+    height: 215px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 2;
+    margin: 4px 0;
+  }
+
+  .char-shadow {
+    position: absolute;
+    bottom: 6px;
+    width: 96px;
+    height: 18px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.16);
+    filter: blur(6px);
+    animation: shadowIdle 3.2s ease-in-out infinite;
+    transition: transform 0.35s var(--spring), opacity 0.35s ease;
+  }
+
+  .char-sprite {
+    width: 106px;
+    height: auto;
+    image-rendering: pixelated;
+    transform-origin: bottom center;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.14));
+    animation: charIdle 3.2s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes charIdle {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    50% { transform: translateY(-6px) scale(0.99, 1.015); }
+  }
+  @keyframes shadowIdle {
+    0%, 100% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(0.88); opacity: 0.55; }
+  }
+
+  .char-sprite.anim-jump {
+    animation: charJump 0.65s var(--spring);
+  }
+  @keyframes charJump {
+    0% { transform: translateY(0) scale(1.08, 0.92); }
+    35% { transform: translateY(-28px) scale(0.95, 1.07); }
+    65% { transform: translateY(0) scale(1.06, 0.94); }
+    100% { transform: translateY(0) scale(1, 1); }
+  }
+
+  .char-sprite.anim-eat {
+    animation: charEat 0.75s var(--spring);
+  }
+  @keyframes charEat {
+    0%, 100% { transform: translateY(0) scale(1, 1); }
+    20% { transform: translateY(-6px) scale(1.07, 0.95); }
+    45% { transform: translateY(0) scale(0.96, 1.04); }
+    70% { transform: translateY(-8px) scale(1.05, 0.96); }
+  }
+
+  .char-sprite.anim-happy {
+    animation: charHappy 0.85s var(--spring);
+  }
+  @keyframes charHappy {
+    0% { transform: rotate(0deg) translateY(0); }
+    20% { transform: rotate(-6deg) translateY(-16px); }
+    45% { transform: rotate(6deg) translateY(-20px); }
+    70% { transform: rotate(-4deg) translateY(-10px); }
+    100% { transform: rotate(0deg) translateY(0); }
+  }
+
+  .char-sprite.anim-sleep {
+    animation: charSleep 3.8s ease-in-out infinite;
+    filter: brightness(0.9) drop-shadow(0 8px 14px rgba(0,0,0,0.2));
+  }
+  @keyframes charSleep {
+    0%, 100% { transform: translateY(2px) scale(1.02, 0.97); }
+    50% { transform: translateY(5px) scale(1.05, 0.94); }
+  }
+
+  .char-sprite.anim-run {
+    animation: charRun 0.65s var(--spring);
+  }
+  @keyframes charRun {
+    0% { transform: translateX(0) rotate(0deg); }
+    25% { transform: translateX(-28px) rotate(-10deg) translateY(-10px); }
+    55% { transform: translateX(34px) rotate(12deg) translateY(-14px); }
+    100% { transform: translateX(0) rotate(0deg); }
+  }
+  .char-sprite.anim-shake {
+    animation: charShake 0.55s ease-in-out;
+  }
+  @keyframes charShake {
+    0%, 100% { transform: translateX(0) rotate(0); }
+    20% { transform: translateX(-10px) rotate(-8deg); }
+    40% { transform: translateX(10px) rotate(8deg); }
+    60% { transform: translateX(-8px) rotate(-5deg); }
+    80% { transform: translateX(8px) rotate(5deg); }
+  }
+
+  .danger-btn {
+    width: 100%;
+    border: 1px solid rgba(255, 59, 48, 0.35);
+    background: rgba(255, 59, 48, 0.14);
+    color: #ff3b30;
+    border-radius: 20px;
+    padding: 15px 16px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.25s var(--spring), background 0.2s ease;
+  }
+  .danger-btn:active {
+    transform: scale(0.96);
+    background: rgba(255, 59, 48, 0.24);
+  }
+  .job-status-box {
+    background: var(--card-item-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    grid-column: 1 / -1;
+  }
+
+  /* Floating Particles */
+  .particle {
+    position: absolute;
+    pointer-events: none;
+    font-size: 18px;
+    font-weight: 700;
+    z-index: 10;
+    animation: floatUp 1.05s var(--spring) forwards;
+    white-space: nowrap;
+  }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, 6px) scale(0.6); }
+    20% { opacity: 1; transform: translate(-50%, -12px) scale(1.08); }
+    100% { opacity: 0; transform: translate(-50%, -62px) scale(0.95); }
+  }
+
+  /* Status Gauges Card */
+  .stats-card {
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+
+  .stat-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .stat-icon {
+    width: 24px;
+    text-align: center;
+    font-size: 16px;
+  }
+  .stat-name {
+    width: 48px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-secondary);
+  }
+  .stat-track {
+    flex: 1;
+    height: 10px;
+    border-radius: 9999px;
+    background: var(--track-bg);
+    overflow: hidden;
+  }
+  .stat-fill {
+    height: 100%;
+    border-radius: 9999px;
+    transition: width 0.65s var(--spring);
+  }
+  .fill-hunger { background: linear-gradient(90deg, #ff9500, #ffb340); }
+  .fill-fun { background: linear-gradient(90deg, #ff2d55, #ff6482); }
+  .fill-energy { background: linear-gradient(90deg, #34c759, #5de37e); }
+
+  .stat-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    font-weight: 600;
+    width: 38px;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-secondary);
+  }
+
+  /* Action Dock */
+  .dock {
+    padding: 10px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+  }
+
+  .dock-btn {
+    appearance: none;
+    border: 1px solid var(--glass-border);
+    background: var(--card-item-bg);
+    color: var(--text-primary);
+    border-radius: 20px;
+    padding: 12px 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    cursor: pointer;
+    font-family: inherit;
+    transition: transform 0.25s var(--spring), background 0.25s ease, box-shadow 0.25s ease;
+  }
+  .dock-btn:active {
+    transform: scale(0.92);
+  }
+  .dock-btn.active {
+    background: rgba(0, 122, 255, 0.18);
+    border-color: rgba(0, 122, 255, 0.45);
+  }
+  .dock-emoji {
+    font-size: 22px;
+    line-height: 1;
+  }
+  .dock-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  /* Bottom Sheet Modal (iOS Frosted Glass Sheet) */
+  .sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    background: var(--sheet-overlay);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.35s var(--spring);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  .sheet-backdrop.open {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sheet {
+    width: 100%;
+    max-width: 500px;
+    background: var(--glass-bg-strong);
+    backdrop-filter: blur(34px) saturate(190%);
+    -webkit-backdrop-filter: blur(34px) saturate(190%);
+    border-top: 1px solid var(--glass-border);
+    border-left: 1px solid var(--glass-border);
+    border-right: 1px solid var(--glass-border);
+    border-radius: 30px 30px 0 0;
+    padding: 12px 18px calc(24px + env(safe-area-inset-bottom));
+    box-shadow: 0 -16px 48px rgba(0, 0, 0, 0.18);
+    transform: translateY(105%);
+    transition: transform 0.45s var(--spring);
+    max-height: 78dvh;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .sheet-backdrop.open .sheet {
+    transform: translateY(0);
+  }
+
+  .sheet-handle {
+    width: 40px;
+    height: 5px;
+    border-radius: 9999px;
+    background: var(--text-muted);
+    opacity: 0.35;
+    margin: 0 auto 2px;
+  }
+
+  .sheet-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .sheet-title {
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .sheet-close {
+    border: none;
+    background: var(--track-bg);
+    color: var(--text-secondary);
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    font-size: 16px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s var(--spring);
+  }
+  .sheet-close:active {
+    transform: scale(0.88);
+  }
+
+  .sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    overflow-y: auto;
+    padding-bottom: 4px;
+  }
+
+  .item-card {
+    background: var(--card-item-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 22px;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text-primary);
+    font-family: inherit;
+    transition: transform 0.25s var(--spring), background 0.2s ease;
+  }
+  .item-card:active {
+    transform: scale(0.95);
+  }
+  .item-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .item-emoji {
+    font-size: 26px;
+    line-height: 1;
+  }
+  .item-cost {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 9999px;
+    background: var(--track-bg);
+  }
+  .item-cost.earn {
+    color: #16a34a;
+    background: rgba(52, 199, 89, 0.16);
+  }
+  .item-name {
+    font-size: 14px;
+    font-weight: 700;
+    margin-top: 2px;
+  }
+  .item-desc {
+    font-size: 11.5px;
+    color: var(--text-muted);
+    line-height: 1.35;
+  }
+</style>
+</head>
+<body>
+
+<div class="ambient-bg">
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+</div>
+
+<div class="app">
+  <!-- Top HUD -->
+  <header class="glass hud">
+    <div class="hud-top">
+      <div class="profile-badge">
+        <div class="lv-pill" id="lvPill">Lv.1</div>
+        <div class="name-wrap">
+          <div class="char-name">정태연</div>
+          <div class="char-title" id="titleText">동네 메이커</div>
+        </div>
+      </div>
+      <div class="hud-right">
+        <div class="coin-pill" id="coinPill">🪙 <span id="coinVal">100</span></div>
+      </div>
+    </div>
+    <div class="xp-row">
+      <span class="xp-label" id="xpLabel">XP 0 / 100</span>
+      <div class="xp-track">
+        <div class="xp-fill" id="xpFill"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Character Stage -->
+  <main class="glass stage" id="stage">
+    <div class="mood-row">
+      <div class="mood-chip" id="moodChip">😊 기분 최고</div>
+      <div class="day-chip" id="actionCount">돌봄 0회</div>
+    </div>
+
+    <div class="speech" id="speech">안녕! 나 배고프면 맛있는 거 사줄 거지?</div>
+
+    <div class="char-arena" id="charArena" title="터치해서 쓰다듬기">
+      <div class="char-shadow" id="charShadow"></div>
+      <img src="character.png" alt="정태연" class="char-sprite" id="charSprite">
+    </div>
+  </main>
+
+  <!-- Status Gauges -->
+  <section class="glass stats-card">
+    <div class="stat-row">
+      <div class="stat-icon">🍙</div>
+      <div class="stat-name">포만감</div>
+      <div class="stat-track"><div class="stat-fill fill-hunger" id="barHunger"></div></div>
+      <div class="stat-val" id="valHunger">80%</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-icon">🎮</div>
+      <div class="stat-name">즐거움</div>
+      <div class="stat-track"><div class="stat-fill fill-fun" id="barFun"></div></div>
+      <div class="stat-val" id="valFun">80%</div>
+    </div>
+    <div class="stat-row">
+      <div class="stat-icon">⚡</div>
+      <div class="stat-name">에너지</div>
+      <div class="stat-track"><div class="stat-fill fill-energy" id="barEnergy"></div></div>
+      <div class="stat-val" id="valEnergy">85%</div>
+    </div>
+  </section>
+
+  <!-- Action Dock -->
+  <nav class="glass dock">
+    <button class="dock-btn" id="btnFeed">
+      <span class="dock-emoji">🍔</span>
+      <span class="dock-label">밥 먹이기</span>
+    </button>
+    <button class="dock-btn" id="btnPlay">
+      <span class="dock-emoji">🕹️</span>
+      <span class="dock-label">놀아주기</span>
+    </button>
+    <button class="dock-btn" id="btnWork">
+      <span class="dock-emoji">💼</span>
+      <span class="dock-label" id="workLabel">알바하기</span>
+    </button>
+    <button class="dock-btn" id="btnSleep">
+      <span class="dock-emoji">🌙</span>
+      <span class="dock-label" id="sleepLabel">낮잠 자기</span>
+    </button>
+  </nav>
+</div>
+
+<!-- Bottom Sheet -->
+<div class="sheet-backdrop" id="sheetBackdrop">
+  <div class="sheet" id="sheet">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <div class="sheet-title" id="sheetTitle">메뉴</div>
+      <button class="sheet-close" id="sheetClose">✕</button>
+    </div>
+    <div class="sheet-grid" id="sheetGrid"></div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const KEYS = {
+    lv: 'rt_lv',
+    xp: 'rt_xp',
+    hunger: 'rt_hunger',
+    fun: 'rt_fun',
+    energy: 'rt_energy',
+    coins: 'rt_coins',
+    actions: 'rt_actions',
+    sleeping: 'rt_sleeping',
+    jobId: 'rt_job_id',
+    jobEnd: 'rt_job_end',
+    lastTick: 'rt_last_tick'
+  };
+
+  function readNum(key, fallback) {
+    const v = localStorage.getItem(key);
+    if (v === null) return fallback;
+    const n = Number(v);
+    return Number.isFinite(n) ? n : fallback;
+  }
+
+  function readBool(key, fallback) {
+    const v = localStorage.getItem(key);
+    if (v === null) return fallback;
+    return v === 'true';
+  }
+
+  function readStr(key, fallback) {
+    const v = localStorage.getItem(key);
+    return v === null ? fallback : v;
+  }
+
+  const state = {
+    lv: readNum(KEYS.lv, 1),
+    xp: readNum(KEYS.xp, 0),
+    hunger: readNum(KEYS.hunger, 80),
+    fun: readNum(KEYS.fun, 80),
+    energy: readNum(KEYS.energy, 85),
+    coins: readNum(KEYS.coins, 120),
+    actions: readNum(KEYS.actions, 0),
+    sleeping: readBool(KEYS.sleeping, false),
+    jobId: readStr(KEYS.jobId, ''),
+    jobEnd: readNum(KEYS.jobEnd, 0),
+    lastTick: readNum(KEYS.lastTick, Date.now())
+  };
+
+  // Apply gentle elapsed time decay/recovery on load if previously saved
+  if (localStorage.getItem(KEYS.lastTick) !== null) {
+    const mins = Math.max(0, (Date.now() - state.lastTick) / 60000);
+    if (mins >= 5) {
+      const steps = Math.min(24, Math.floor(mins / 15));
+      if (state.sleeping) {
+        state.energy = clamp(state.energy + steps * 5, 0, 100);
+        state.hunger = clamp(state.hunger - steps * 1, 0, 100);
+      } else {
+        state.hunger = clamp(state.hunger - steps * 2, 10, 100);
+        state.fun = clamp(state.fun - steps * 2, 10, 100);
+        state.energy = clamp(state.energy + steps * 1, 0, 100);
+      }
+    }
+  }
+
+  function clamp(v, min, max) {
+    return Math.max(min, Math.min(max, Math.round(v)));
+  }
+
+  function saveState(changedKeys) {
+    const map = {
+      lv: KEYS.lv,
+      xp: KEYS.xp,
+      hunger: KEYS.hunger,
+      fun: KEYS.fun,
+      energy: KEYS.energy,
+      coins: KEYS.coins,
+      actions: KEYS.actions,
+      sleeping: KEYS.sleeping,
+      jobId: KEYS.jobId,
+      jobEnd: KEYS.jobEnd,
+      lastTick: KEYS.lastTick
+    };
+    state.lastTick = Date.now();
+    localStorage.setItem(KEYS.lastTick, String(state.lastTick));
+    changedKeys.forEach(k => {
+      if (map[k]) localStorage.setItem(map[k], String(state[k]));
+    });
+  }
+
+  const JOBS = [
+    { id: 'flyer', emoji: '📄', name: '전단지 알바', secs: 0, energy: 6, coins: 30, xp: 12, desc: '즉시 완료 · 에너지 -6 · +30코인', line: '전단지 순삭하고 30코인 벌었어! 📄' },
+    { id: 'cvs', emoji: '🏪', name: '편의점 알바', secs: 60, energy: 10, coins: 65, xp: 22, desc: '1분 방치 가능 · 에너지 -10 · +65코인', line: '편의점 출근! 1분 뒤에 시급 받아올게 🏪' },
+    { id: 'cafe', emoji: '☕', name: '카페 바리스타', secs: 180, energy: 16, coins: 150, xp: 40, desc: '3분 방치 가능 · 에너지 -16 · +150코인', line: '아아 열 잔 뽑고 올게! ☕' },
+    { id: 'print3d', emoji: '🖨️', name: '3D 프린팅 외주', secs: 300, energy: 22, coins: 280, xp: 65, desc: '5분 방치 가능 · 에너지 -22 · +280코인', line: '노즐 예열 중! 5분 뒤 외주비 정산 🖨️' },
+    { id: 'delivery', emoji: '🛵', name: '동네 배달 라이더', secs: 600, energy: 30, coins: 600, xp: 110, desc: '10분 방치 가능 · 에너지 -30 · +600코인', line: '안전운전으로 대박 벌고 올게 🛵' },
+    { id: 'dev', emoji: '💻', name: '미니앱 외주 개발', secs: 1800, energy: 35, coins: 1500, xp: 220, desc: '30분 방치 가능 · 에너지 -35 · +1500코인', line: '코드 짜러 들어간다! 끝나면 대박 정산 💻' }
+  ];
+
+  const TITLES = [
+    '동네 메이커',
+    '방구석 엔지니어',
+    '이매동 힙스터',
+    '발리송 마스터',
+    '3D 프린팅 장인',
+    '전설의 정태연'
+  ];
+
+  const FOODS = [
+    { emoji: '🍙', name: '삼각김밥', cost: 0, hunger: 18, energy: 4, xp: 8, desc: '포만감 +18 · 무료 간식', line: '편의점 삼각김밥은 국룰이지 🍙' },
+    { emoji: '🍢', name: '학원 앞 떡볶이', cost: 20, hunger: 28, fun: 8, xp: 15, desc: '포만감 +28 · 즐거움 +8', line: '매콤달콤해서 힘 난다! 🍢' },
+    { emoji: '🍔', name: '수제 치즈버거', cost: 40, hunger: 40, fun: 12, energy: 8, xp: 24, desc: '포만감 +40 · 즐거움 +12', line: '와 진짜 맛있네 ㅋㅋ 최고!' },
+    { emoji: '🍜', name: '마라탕 풀토핑', cost: 60, hunger: 55, fun: 18, xp: 35, desc: '포만감 +55 · 즐거움 +18', line: '분모자랑 꿔바로우까지 완벽 🔥' },
+    { emoji: '🍓', name: '딸기 생크림 케이크', cost: 35, hunger: 20, fun: 24, xp: 20, desc: '포만감 +20 · 즐거움 +24', line: '달달해서 기분 확 풀린다 🍓' },
+    { emoji: '⚡', name: '에너지 드링크', cost: 25, hunger: 5, energy: 32, xp: 14, desc: '에너지 +32 · 각성!', line: '카페인 풀충전 완료 ⚡' }
+  ];
+
+  const PLAYS = [
+    { emoji: '🎯', name: '발로란트 한 판', energy: 15, fun: 26, coins: 30, xp: 24, desc: '에너지 -15 · +30코인 · 즐거움 +26', line: '에이스 땄다!! 캐리 완료 🎯' },
+    { emoji: '🖨️', name: '3D 프린터 출력', energy: 12, fun: 22, coins: 35, xp: 26, desc: '에너지 -12 · +35코인 · 즐거움 +22', line: '출력물 깔끔하게 잘 뽑혔다 🖨️' },
+    { emoji: '🚲', name: '자전거 라이딩', energy: 22, fun: 32, coins: 40, xp: 30, hunger: -8, desc: '에너지 -22 · +40코인 · 즐거움 +32', line: '바람 시원하다! 한 바퀴 더 탈까?' },
+    { emoji: '🦋', name: '발리송 트릭 연습', energy: 8, fun: 18, coins: 20, xp: 16, desc: '에너지 -8 · +20코인 · 즐거움 +18', line: '손목 스냅 느낌 왔다 ㅋㅋ 🦋' },
+    { emoji: '🍫', name: '동생 간식 서리', energy: 8, fun: 24, coins: 0, xp: 20, risk: { rate: 0.6, winCoins: 55, winHunger: 20, fine: 70, winLine: '몰래 빼먹기 성공!! 개꿀 🍫', loseLine: '승연이한테 딱 걸려서 합의금 뜯김 💸' }, desc: '성공(60%) +55코인 · 실패 시 합의금 -70', line: '' },
+    { emoji: '📱', name: '수업 중 몰래 게임', energy: 6, fun: 28, coins: 0, xp: 22, risk: { rate: 0.55, winCoins: 70, winHunger: 0, fine: 85, winLine: '안 걸리고 랭크전 이겼다 ㅋㅋ 📱', loseLine: '선생님한테 압수당하고 벌금행 🚨' }, desc: '성공(55%) +70코인 · 실패 시 벌금 -85', line: '' }
+  ];
+
+  const PET_LINES = [
+    '헤헤 기분 좋다 ✨',
+    '왜 계속 만져 ㅋㅋ',
+    '오늘 컨디션 완전 최고!',
+    '심심한데 뭐 하고 놀까?',
+    '간식 사줄 거지? 👀'
+  ];
+
+  // DOM Elements
+  const lvPill = document.getElementById('lvPill');
+  const titleText = document.getElementById('titleText');
+  const coinVal = document.getElementById('coinVal');
+  const coinPill = document.getElementById('coinPill');
+  const xpLabel = document.getElementById('xpLabel');
+  const xpFill = document.getElementById('xpFill');
+  const stage = document.getElementById('stage');
+  const moodChip = document.getElementById('moodChip');
+  const actionCount = document.getElementById('actionCount');
+  const speech = document.getElementById('speech');
+  const charArena = document.getElementById('charArena');
+  const charSprite = document.getElementById('charSprite');
+
+  const barHunger = document.getElementById('barHunger');
+  const valHunger = document.getElementById('valHunger');
+  const barFun = document.getElementById('barFun');
+  const valFun = document.getElementById('valFun');
+  const barEnergy = document.getElementById('barEnergy');
+  const valEnergy = document.getElementById('valEnergy');
+
+  const btnFeed = document.getElementById('btnFeed');
+  const btnPlay = document.getElementById('btnPlay');
+  const btnWork = document.getElementById('btnWork');
+  const workLabel = document.getElementById('workLabel');
+  const btnSleep = document.getElementById('btnSleep');
+  const sleepLabel = document.getElementById('sleepLabel');
+
+  const sheetBackdrop = document.getElementById('sheetBackdrop');
+  const sheetTitle = document.getElementById('sheetTitle');
+  const sheetGrid = document.getElementById('sheetGrid');
+  const sheetClose = document.getElementById('sheetClose');
+
+  function xpNeeded(lv) {
+    return lv * 100;
+  }
+
+  function addXP(amount) {
+    state.xp += amount;
+    let leveledUp = false;
+    while (state.xp >= xpNeeded(state.lv)) {
+      state.xp -= xpNeeded(state.lv);
+      state.lv += 1;
+      state.coins += 50;
+      leveledUp = true;
+    }
+    if (leveledUp) {
+      lvPill.classList.remove('pop');
+      void lvPill.offsetWidth;
+      lvPill.classList.add('pop');
+      setTimeout(() => lvPill.classList.remove('pop'), 500);
+      spawnParticle(`🎉 LEVEL UP! Lv.${state.lv}`, '#007aff', 40, 20);
+      setSpeech(`레벨 ${state.lv} 달성!! 보너스 +50코인 🥳`);
+    }
+  }
+
+  function setSpeech(text) {
+    speech.textContent = text;
+    speech.classList.remove('pop');
+    void speech.offsetWidth;
+    speech.classList.add('pop');
+  }
+
+  function playCharAnim(cls) {
+    if (state.sleeping) return;
+    charSprite.classList.remove('anim-jump', 'anim-eat', 'anim-happy', 'anim-run', 'anim-shake');
+    void charSprite.offsetWidth;
+    charSprite.classList.add(cls);
+    setTimeout(() => charSprite.classList.remove(cls), 900);
+  }
+
+  function spawnParticle(text, color = '#ff2d55', offsetX = 0, offsetY = 0) {
+    const el = document.createElement('div');
+    el.className = 'particle';
+    el.textContent = text;
+    el.style.color = color;
+    el.style.left = `calc(50% + ${offsetX}px)`;
+    el.style.top = `calc(38% + ${offsetY}px)`;
+    charArena.appendChild(el);
+    setTimeout(() => el.remove(), 1100);
+  }
+
+  function updateMood() {
+    if (state.sleeping) {
+      moodChip.textContent = '💤 꿀잠 자는 중';
+      return;
+    }
+    if (state.jobId) {
+      const job = JOBS.find(j => j.id === state.jobId);
+      const rem = Math.max(0, Math.ceil((state.jobEnd - Date.now()) / 1000));
+      if (rem <= 0) {
+        moodChip.textContent = `💰 ${job ? job.name : '알바'} 정산 대기!`;
+      } else {
+        const m = Math.floor(rem / 60);
+        const s = rem % 60;
+        moodChip.textContent = `${job ? job.emoji : '💼'} 알바 중 (${m}:${String(s).padStart(2, '0')})`;
+      }
+      return;
+    }
+    if (state.hunger <= 25) moodChip.textContent = '🥺 배고파요';
+    else if (state.energy <= 20) moodChip.textContent = '🥱 졸려요';
+    else if (state.fun <= 25) moodChip.textContent = '😐 심심해요';
+    else if (state.hunger >= 75 && state.fun >= 75) moodChip.textContent = '😊 기분 최고';
+    else moodChip.textContent = '🙂 평온함';
+  }
+
+  function render() {
+    lvPill.textContent = `Lv.${state.lv}`;
+    const titleIdx = Math.min(TITLES.length - 1, Math.floor((state.lv - 1) / 2));
+    titleText.textContent = TITLES[titleIdx];
+
+    coinVal.textContent = state.coins.toLocaleString();
+    const need = xpNeeded(state.lv);
+    xpLabel.textContent = `XP ${state.xp} / ${need}`;
+    xpFill.style.width = `${Math.min(100, (state.xp / need) * 100)}%`;
+
+    barHunger.style.width = `${state.hunger}%`;
+    valHunger.textContent = `${state.hunger}%`;
+    barFun.style.width = `${state.fun}%`;
+    valFun.textContent = `${state.fun}%`;
+    barEnergy.style.width = `${state.energy}%`;
+    valEnergy.textContent = `${state.energy}%`;
+
+    actionCount.textContent = `돌봄 ${state.actions}회`;
+
+    if (state.sleeping) {
+      stage.classList.add('sleeping');
+      charSprite.classList.add('anim-sleep');
+      btnSleep.classList.add('active');
+      sleepLabel.textContent = '일어나기';
+    } else {
+      stage.classList.remove('sleeping');
+      charSprite.classList.remove('anim-sleep');
+      btnSleep.classList.remove('active');
+      sleepLabel.textContent = '낮잠 자기';
+    }
+
+    if (state.jobId) {
+      btnWork.classList.add('active');
+      const rem = Math.max(0, Math.ceil((state.jobEnd - Date.now()) / 1000));
+      workLabel.textContent = rem <= 0 ? '시급 받기!' : '알바 중';
+    } else {
+      btnWork.classList.remove('active');
+      workLabel.textContent = '알바하기';
+    }
+
+    updateMood();
+  }
+
+  function wakeUpIfSleeping() {
+    if (state.sleeping) {
+      state.sleeping = false;
+      setSpeech('으음... 잘 잤다! 뭐 할까?');
+    }
+  }
+
+  // Petting
+  function doPet() {
+    wakeUpIfSleeping();
+    state.fun = clamp(state.fun + 8, 0, 100);
+    state.coins += 5;
+    state.actions += 1;
+    addXP(6);
+    playCharAnim('anim-jump');
+    spawnParticle('❤️ +8', '#ff2d55', -24, 10);
+    spawnParticle('🪙 +5', '#f59e0b', 28, -5);
+    setSpeech(PET_LINES[Math.floor(Math.random() * PET_LINES.length)]);
+    saveState(['lv', 'xp', 'fun', 'coins', 'actions', 'sleeping']);
+    render();
+  }
+
+  charArena.addEventListener('click', doPet);
+
+  // Sleep Toggle
+  btnSleep.addEventListener('click', () => {
+    state.sleeping = !state.sleeping;
+    if (state.sleeping) {
+      setSpeech('잘 자... 💤');
+      spawnParticle('💤', '#60a5fa', 20, -20);
+    } else {
+      setSpeech('상쾌하게 기상! ☀️');
+      playCharAnim('anim-jump');
+    }
+    saveState(['sleeping']);
+    render();
+  });
+
+  // Check job countdown every 1s
+  setInterval(() => {
+    if (state.jobId) {
+      render();
+    }
+  }, 1000);
+
+  // Periodic tick while app is open
+  setInterval(() => {
+    if (state.sleeping) {
+      if (state.energy < 100) {
+        state.energy = clamp(state.energy + 4, 0, 100);
+        spawnParticle('⚡ +4', '#34c759', 0, -15);
+        saveState(['energy']);
+        render();
+      }
+    } else {
+      // Gentle decay every 25s while open
+      state.hunger = clamp(state.hunger - 1, 0, 100);
+      state.fun = clamp(state.fun - 1, 0, 100);
+      saveState(['hunger', 'fun']);
+      render();
+    }
+  }, 25000);
+
+  // Sheet helpers
+  function openSheet(mode) {
+    sheetGrid.innerHTML = '';
+    if (mode === 'feed') {
+      sheetTitle.textContent = '🍔 밥 먹이기';
+      FOODS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'item-card';
+        btn.innerHTML = `
+          <div class="item-top">
+            <span class="item-emoji">${item.emoji}</span>
+            <span class="item-cost">${item.cost === 0 ? '무료' : '🪙 ' + item.cost}</span>
+          </div>
+          <div class="item-name">${item.name}</div>
+          <div class="item-desc">${item.desc}</div>
+        `;
+        btn.addEventListener('click', () => handleFeed(item));
+        sheetGrid.appendChild(btn);
+      });
+    } else if (mode === 'play') {
+      sheetTitle.textContent = '🕹️ 놀아주기';
+      PLAYS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'item-card';
+        btn.innerHTML = `
+          <div class="item-top">
+            <span class="item-emoji">${item.emoji}</span>
+            <span class="item-cost earn">+🪙 ${item.coins}</span>
+          </div>
+          <div class="item-name">${item.name}</div>
+          <div class="item-desc">${item.desc}</div>
+        `;
+        btn.addEventListener('click', () => handlePlay(item));
+        sheetGrid.appendChild(btn);
+      });
+    } else if (mode === 'work') {
+      sheetTitle.textContent = '💼 알바하기 (앱 꺼도 진행됨)';
+      JOBS.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'item-card';
+        btn.innerHTML = `
+          <div class="item-top">
+            <span class="item-emoji">${item.emoji}</span>
+            <span class="item-cost earn">+🪙 ${item.coins}</span>
+          </div>
+          <div class="item-name">${item.name}</div>
+          <div class="item-desc">${item.desc}</div>
+        `;
+        btn.addEventListener('click', () => handleStartJob(item));
+        sheetGrid.appendChild(btn);
+      });
+    } else if (mode === 'working') {
+      const job = JOBS.find(j => j.id === state.jobId);
+      const rem = Math.max(1, Math.ceil((state.jobEnd - Date.now()) / 1000));
+      const m = Math.floor(rem / 60);
+      const s = rem % 60;
+      const fine = Math.max(20, Math.round((job ? job.coins : 60) * 0.5));
+      sheetTitle.textContent = `${job ? job.emoji : '💼'} ${job ? job.name : '알바'} 진행 중`;
+
+      const box = document.createElement('div');
+      box.className = 'job-status-box';
+      box.innerHTML = `
+        <div style="font-size:14px;font-weight:700;">남은 시간: ${m}분 ${s}초</div>
+        <div style="font-size:12.5px;color:var(--text-muted);">완료 시 🪙 +${job ? job.coins : 0}코인 · XP +${job ? job.xp : 0}</div>
+        <div style="font-size:12px;color:#ff3b30;margin-top:4px;">⚠️ 지금 추노하면 위약금(벌금) 🪙 ${fine}코인을 물어내야 해요!</div>
+      `;
+      sheetGrid.appendChild(box);
+
+      const runBtn = document.createElement('button');
+      runBtn.className = 'danger-btn';
+      runBtn.style.gridColumn = '1 / -1';
+      runBtn.innerHTML = `🏃‍♂️ 추노하기 (확정 벌금 🪙 -${fine})`;
+      runBtn.addEventListener('click', () => handleChuno(job, fine));
+      sheetGrid.appendChild(runBtn);
+
+      const darkSchemes = [
+        { emoji: '🍬', name: '카운터 젤리 슬쩍하기', rate: 0.65, winCoins: 50, fine: 75, desc: '성공(65%) +50코인 · 걸리면 -75코인' },
+        { emoji: '💸', name: '몰래 시재 빼돌리기', rate: 0.45, winCoins: 180, fine: 160, desc: '성공(45%) +180코인 · 걸리면 즉시 해고&벌금 -160' },
+        { emoji: '🎮', name: '근무 중 몰래 겜하기', rate: 0.6, winCoins: 80, fine: 90, desc: '성공(60%) 딴짓 보너스 +80 · 걸리면 -90' }
+      ];
+      darkSchemes.forEach(scheme => {
+        const sBtn = document.createElement('button');
+        sBtn.className = 'item-card';
+        sBtn.style.borderColor = 'rgba(255, 59, 48, 0.28)';
+        sBtn.innerHTML = `
+          <div class="item-top">
+            <span class="item-emoji">${scheme.emoji}</span>
+            <span class="item-cost" style="color:#ff3b30;">위험 ${Math.round((1 - scheme.rate) * 100)}%</span>
+          </div>
+          <div class="item-name">${scheme.name}</div>
+          <div class="item-desc">${scheme.desc}</div>
+        `;
+        sBtn.addEventListener('click', () => handleDarkScheme(scheme));
+        sheetGrid.appendChild(sBtn);
+      });
+    }
+    sheetBackdrop.classList.add('open');
+  }
+
+  function handleDarkScheme(scheme) {
+    closeSheet();
+    const success = Math.random() < scheme.rate;
+    state.actions += 1;
+    if (success) {
+      state.coins += scheme.winCoins;
+      state.fun = clamp(state.fun + 14, 0, 100);
+      addXP(25);
+      playCharAnim('anim-happy');
+      spawnParticle(`🕶️ 성공 +${scheme.winCoins}`, '#16a34a', 0, -10);
+      setSpeech(`${scheme.name} 완벽 성공!! +${scheme.winCoins}코인 챙겼다 🕶️`);
+    } else {
+      const actualFine = Math.min(state.coins, scheme.fine);
+      state.coins = Math.max(0, state.coins - scheme.fine);
+      state.jobId = '';
+      state.jobEnd = 0;
+      state.fun = clamp(state.fun - 10, 0, 100);
+      playCharAnim('anim-shake');
+      spawnParticle(`🚨 딱 걸림! -${actualFine}`, '#ff3b30', 0, -10);
+      const bustLines = [
+        `사장님 CCTV 4K였음 ㅠㅠ 알바 짤리고 벌금 -${actualFine}코인 💸`,
+        `헉 사장님 등 뒤에 계셨네;; 벌금 -${actualFine}코인 반성문 쓰는 중 📝`,
+        `걸려서 시급 압수당하고 벌금 -${actualFine}코인 물었다 😭`
+      ];
+      setSpeech(bustLines[Math.floor(Math.random() * bustLines.length)]);
+    }
+    saveState(['lv', 'xp', 'coins', 'fun', 'jobId', 'jobEnd', 'actions']);
+    render();
+  }
+
+  function handleChuno(job, fine) {
+    const actualFine = Math.min(state.coins, fine);
+    state.coins = Math.max(0, state.coins - fine);
+    state.fun = clamp(state.fun + 10, 0, 100);
+    state.jobId = '';
+    state.jobEnd = 0;
+    state.actions += 1;
+    closeSheet();
+    playCharAnim('anim-run');
+    spawnParticle(`💸 벌금 -${actualFine}`, '#ff3b30', -16, -5);
+    spawnParticle('🏃‍♂️ ㅌㅌ!', '#f59e0b', 28, -18);
+    const lines = [
+      `사장님 죄송합니다!! 나 튄다 🏃‍♂️💨 (벌금 -${actualFine}코인)`,
+      `${job ? job.name : '알바'} 추노하고 벌금 ${actualFine}코인 냈다... 그래도 자유다! 💸`,
+      `일하기 너무 싫어서 도망쳤어 ㅋㅋ 벌금 -${actualFine}코인 💸`
+    ];
+    setSpeech(lines[Math.floor(Math.random() * lines.length)]);
+    saveState(['coins', 'fun', 'jobId', 'jobEnd', 'actions']);
+    render();
+  }
+
+  function claimFinishedJobIfReady() {
+    if (!state.jobId) return false;
+    const rem = state.jobEnd - Date.now();
+    if (rem > 0) return false;
+    const job = JOBS.find(j => j.id === state.jobId);
+    const earned = job ? job.coins : 50;
+    const gainXp = job ? job.xp : 20;
+    state.coins += earned;
+    state.actions += 1;
+    state.jobId = '';
+    state.jobEnd = 0;
+    addXP(gainXp);
+    playCharAnim('anim-happy');
+    spawnParticle(`🪙 +${earned}`, '#16a34a', 0, -10);
+    setSpeech(`${job ? job.name : '알바'} 끝! 시급 +${earned}코인 정산 완료 💰`);
+    saveState(['lv', 'xp', 'coins', 'actions', 'jobId', 'jobEnd']);
+    render();
+    return true;
+  }
+
+  function handleStartJob(item) {
+    if (state.energy < item.energy) {
+      setSpeech('에너지가 부족해서 알바를 못 가... 낮잠 자자! 🥱');
+      closeSheet();
+      return;
+    }
+    wakeUpIfSleeping();
+    state.energy = clamp(state.energy - item.energy, 0, 100);
+    if (item.secs === 0) {
+      state.coins += item.coins;
+      state.actions += 1;
+      addXP(item.xp);
+      closeSheet();
+      playCharAnim('anim-happy');
+      spawnParticle(`🪙 +${item.coins}`, '#16a34a', 0, -5);
+      setSpeech(item.line);
+      saveState(['lv', 'xp', 'energy', 'coins', 'actions', 'sleeping']);
+      render();
+      return;
+    }
+    state.jobId = item.id;
+    state.jobEnd = Date.now() + item.secs * 1000;
+    closeSheet();
+    playCharAnim('anim-jump');
+    spawnParticle(`${item.emoji} 출근!`, '#007aff', 0, -5);
+    setSpeech(item.line);
+    saveState(['energy', 'jobId', 'jobEnd', 'sleeping']);
+    render();
+  }
+
+  function closeSheet() {
+    sheetBackdrop.classList.remove('open');
+  }
+
+  function handleFeed(item) {
+    if (state.coins < item.cost) {
+      setSpeech(`코인이 부족해! 놀아주기로 코인을 모아줘 🪙`);
+      closeSheet();
+      return;
+    }
+    wakeUpIfSleeping();
+    state.coins -= item.cost;
+    state.hunger = clamp(state.hunger + (item.hunger || 0), 0, 100);
+    state.fun = clamp(state.fun + (item.fun || 0), 0, 100);
+    state.energy = clamp(state.energy + (item.energy || 0), 0, 100);
+    state.actions += 1;
+    addXP(item.xp);
+
+    closeSheet();
+    playCharAnim('anim-eat');
+    spawnParticle(`${item.emoji} +${item.hunger || item.energy}`, '#ff9500', -15, 0);
+    setSpeech(item.line);
+    saveState(['lv', 'xp', 'hunger', 'fun', 'energy', 'coins', 'actions', 'sleeping']);
+    render();
+  }
+
+  function handlePlay(item) {
+    if (state.energy < item.energy) {
+      setSpeech('에너지가 부족해... 낮잠 자거나 에너지 드링크 마실래? 🥱');
+      closeSheet();
+      return;
+    }
+    wakeUpIfSleeping();
+    state.energy = clamp(state.energy - item.energy, 0, 100);
+    state.fun = clamp(state.fun + item.fun, 0, 100);
+    if (item.hunger) state.hunger = clamp(state.hunger + item.hunger, 0, 100);
+    state.actions += 1;
+
+    closeSheet();
+    if (item.risk) {
+      const win = Math.random() < item.risk.rate;
+      if (win) {
+        state.coins += item.risk.winCoins;
+        if (item.risk.winHunger) state.hunger = clamp(state.hunger + item.risk.winHunger, 0, 100);
+        addXP(item.xp);
+        playCharAnim('anim-happy');
+        spawnParticle(`🕶️ +${item.risk.winCoins}`, '#16a34a', 0, -8);
+        setSpeech(item.risk.winLine);
+      } else {
+        const actualFine = Math.min(state.coins, item.risk.fine);
+        state.coins = Math.max(0, state.coins - item.risk.fine);
+        playCharAnim('anim-shake');
+        spawnParticle(`🚨 벌금 -${actualFine}`, '#ff3b30', 0, -8);
+        setSpeech(item.risk.loseLine);
+      }
+      saveState(['lv', 'xp', 'hunger', 'fun', 'energy', 'coins', 'actions', 'sleeping']);
+      render();
+      return;
+    }
+
+    let extraCoins = 0;
+    let speechLine = item.line;
+    if (Math.random() < 0.25) {
+      const comicBonuses = [
+        { add: 20, msg: '⚡ 럭키! 3D 프린터 실패작이 현대미술로 팔렸다 (+20코인)' },
+        { add: 15, msg: '⚡ 엄마 들어오셔서 급하게 인강 화면으로 바꿈! 위기탈출 +15코인' },
+        { add: 25, msg: '⚡ 길 가다 500원 주운 기분! 보너스 +25코인 🍀' }
+      ];
+      const pick = comicBonuses[Math.floor(Math.random() * comicBonuses.length)];
+      extraCoins = pick.add;
+      speechLine = pick.msg;
+    }
+    state.coins += item.coins + extraCoins;
+    addXP(item.xp);
+    playCharAnim('anim-happy');
+    spawnParticle(`🎮 +${item.fun}`, '#ff2d55', -22, 5);
+    spawnParticle(`🪙 +${item.coins + extraCoins}`, '#16a34a', 26, -8);
+    setSpeech(speechLine);
+    saveState(['lv', 'xp', 'hunger', 'fun', 'energy', 'coins', 'actions', 'sleeping']);
+    render();
+  }
+
+  btnFeed.addEventListener('click', () => openSheet('feed'));
+  btnPlay.addEventListener('click', () => openSheet('play'));
+  btnWork.addEventListener('click', () => {
+    if (state.jobId) {
+      if (!claimFinishedJobIfReady()) {
+        openSheet('working');
+      }
+      return;
+    }
+    openSheet('work');
+  });
+  sheetClose.addEventListener('click', closeSheet);
+  sheetBackdrop.addEventListener('click', (e) => {
+    if (e.target === sheetBackdrop) closeSheet();
+  });
+
+  if (!claimFinishedJobIfReady()) {
+    render();
+  }
+})();
+</script>
+</body>
+</html>
