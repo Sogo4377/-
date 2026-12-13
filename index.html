@@ -203,6 +203,75 @@
     gap: 8px;
   }
 
+  .settings-btn {
+    appearance: none;
+    border: 1px solid var(--glass-border);
+    background: var(--card-item-bg);
+    color: var(--text-primary);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.25s var(--bounce), background 0.2s ease;
+  }
+  .settings-btn:active {
+    transform: scale(0.9);
+  }
+
+  .settings-card {
+    background: var(--card-item-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .settings-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .settings-label {
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .settings-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+  }
+  .toggle-group {
+    display: flex;
+    background: rgba(15, 23, 42, 0.08);
+    padding: 3px;
+    border-radius: 14px;
+    gap: 2px;
+  }
+  .toggle-opt {
+    border: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--text-secondary);
+    padding: 6px 12px;
+    border-radius: 11px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .toggle-opt.active {
+    background: #ffffff;
+    color: #007aff;
+    font-weight: 700;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  }
+
   .coin-pill {
     font-family: 'JetBrains Mono', monospace;
     font-size: 13px;
@@ -321,39 +390,194 @@
     100% { transform: scale(1) translateY(0); opacity: 1; }
   }
 
-  /* Character Wrapper & Animations */
+  /* Character Wrapper & 3D Voxel Animations */
   .char-arena {
     position: relative;
-    width: 170px;
-    height: clamp(175px, 26dvh, 215px);
+    width: 100%;
+    height: clamp(190px, 28dvh, 230px);
     display: flex;
     align-items: center;
     justify-content: center;
-    cursor: pointer;
+    cursor: grab;
     z-index: 2;
     margin: 2px 0;
+    perspective: 760px;
+    touch-action: none;
+  }
+  .char-2d-img {
+    width: 110px;
+    height: auto;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.14));
+    animation: charIdle 3.2s ease-in-out infinite;
+    transform-origin: bottom center;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .char-arena.mode-2d .char-shadow {
+    bottom: 6px;
+  }
+  .char-arena.mode-2d .drag-hint {
+    display: none;
+  }
+
+  .drag-hint {
+    position: absolute;
+    right: 4px;
+    bottom: 2px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--text-muted);
+    background: var(--card-item-bg);
+    border: 1px solid var(--glass-border);
+    padding: 3px 8px;
+    border-radius: 9999px;
+    pointer-events: none;
+    opacity: 0.85;
   }
 
   .char-shadow {
     position: absolute;
-    bottom: 6px;
+    bottom: 8px;
     width: 96px;
     height: 18px;
     border-radius: 50%;
-    background: rgba(0, 0, 0, 0.16);
+    background: rgba(15, 23, 42, 0.16);
     filter: blur(6px);
     animation: shadowIdle 3.2s ease-in-out infinite;
     transition: transform 0.35s var(--spring), opacity 0.35s ease;
+    pointer-events: none;
   }
 
   .char-sprite {
-    width: 106px;
-    height: auto;
-    image-rendering: pixelated;
-    transform-origin: bottom center;
-    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.14));
+    position: relative;
+    width: 120px;
+    height: 165px;
+    transform-style: preserve-3d;
+    display: flex;
+    align-items: center;
+    justify-content: center;
     animation: charIdle 3.2s ease-in-out infinite;
     will-change: transform;
+  }
+
+  .voxel-rig {
+    position: relative;
+    width: 0;
+    height: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(-8deg) rotateY(-20deg);
+    transition: transform 0.08s linear;
+  }
+
+  .vbox {
+    position: absolute;
+    transform-style: preserve-3d;
+  }
+  .vface {
+    position: absolute;
+    backface-visibility: hidden;
+  }
+
+  /* Head: 56x52x50 */
+  .v-head {
+    width: 56px;
+    height: 52px;
+    left: -28px;
+    top: -78px;
+    transform-style: preserve-3d;
+  }
+  .v-head .vf-front  { width:56px; height:52px; transform: translateZ(25px); background: #f2bfa0; overflow: hidden; }
+  .v-head .vf-back   { width:56px; height:52px; transform: rotateY(180deg) translateZ(25px); background: #261d19; }
+  .v-head .vf-left   { width:50px; height:52px; left:3px; transform: rotateY(-90deg) translateZ(28px); background: linear-gradient(180deg, #2d221e 0%, #2d221e 56%, #e7b08e 56%, #e7b08e 100%); }
+  .v-head .vf-right  { width:50px; height:52px; left:3px; transform: rotateY(90deg) translateZ(28px); background: linear-gradient(180deg, #2d221e 0%, #2d221e 56%, #e7b08e 56%, #e7b08e 100%); }
+  .v-head .vf-top    { width:56px; height:50px; top:1px; transform: rotateX(90deg) translateZ(26px); background: #332722; }
+  .v-head .vf-bottom { width:56px; height:50px; top:1px; transform: rotateX(-90deg) translateZ(26px); background: #dba280; }
+
+  /* Torso: 44x44x26 */
+  .v-torso {
+    width: 44px;
+    height: 44px;
+    left: -22px;
+    top: -26px;
+    transform-style: preserve-3d;
+  }
+  .v-torso .vf-front  { width:44px; height:44px; transform: translateZ(13px); background: #1f2b38; overflow: hidden; }
+  .v-torso .vf-back   { width:44px; height:44px; transform: rotateY(180deg) translateZ(13px); background: #18222d; }
+  .v-torso .vf-left   { width:26px; height:44px; left:9px; transform: rotateY(-90deg) translateZ(22px); background: #1a2430; }
+  .v-torso .vf-right  { width:26px; height:44px; left:9px; transform: rotateY(90deg) translateZ(22px); background: #1a2430; }
+  .v-torso .vf-top    { width:44px; height:26px; top:9px; transform: rotateX(90deg) translateZ(22px); background: #263545; }
+  .v-torso .vf-bottom { width:44px; height:26px; top:9px; transform: rotateX(-90deg) translateZ(22px); background: #141c25; }
+
+  /* Hood lump on back */
+  .v-hood {
+    width: 34px;
+    height: 16px;
+    left: -17px;
+    top: -25px;
+    transform: translateZ(-17px);
+    transform-style: preserve-3d;
+  }
+  .v-hood .vf-front  { width:34px; height:16px; transform: translateZ(5px); background: #253342; }
+  .v-hood .vf-back   { width:34px; height:16px; transform: rotateY(180deg) translateZ(5px); background: #1d2835; }
+  .v-hood .vf-left   { width:10px; height:16px; left:12px; transform: rotateY(-90deg) translateZ(17px); background: #1a2430; }
+  .v-hood .vf-right  { width:10px; height:16px; left:12px; transform: rotateY(90deg) translateZ(17px); background: #1a2430; }
+  .v-hood .vf-top    { width:34px; height:10px; top:3px; transform: rotateX(90deg) translateZ(8px); background: #2d3d4f; }
+  .v-hood .vf-bottom { width:34px; height:10px; top:3px; transform: rotateX(-90deg) translateZ(8px); background: #151d27; }
+
+  /* Arms: 14x38x16 */
+  .v-arm {
+    width: 14px;
+    height: 38px;
+    top: -25px;
+    transform-origin: 7px 4px;
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease;
+  }
+  .v-arm.left  { left: -37px; }
+  .v-arm.right { left: 23px; }
+  .v-arm .vf-front  { width:14px; height:38px; transform: translateZ(8px); background: linear-gradient(180deg, #1f2b38 0%, #1f2b38 42%, #f2bfa0 42%, #f2bfa0 100%); }
+  .v-arm .vf-back   { width:14px; height:38px; transform: rotateY(180deg) translateZ(8px); background: linear-gradient(180deg, #18222d 0%, #18222d 42%, #e3ad8c 42%, #e3ad8c 100%); }
+  .v-arm .vf-left   { width:16px; height:38px; left:-1px; transform: rotateY(-90deg) translateZ(7px); background: linear-gradient(180deg, #1a2430 0%, #1a2430 42%, #e7b08e 42%, #e7b08e 100%); }
+  .v-arm .vf-right  { width:16px; height:38px; left:-1px; transform: rotateY(90deg) translateZ(7px); background: linear-gradient(180deg, #1a2430 0%, #1a2430 42%, #e7b08e 42%, #e7b08e 100%); }
+  .v-arm .vf-top    { width:14px; height:16px; top:11px; transform: rotateX(90deg) translateZ(19px); background: #263545; }
+  .v-arm .vf-bottom { width:14px; height:16px; top:11px; transform: rotateX(-90deg) translateZ(19px); background: #dba280; }
+
+  /* Legs: 18x38x18 */
+  .v-leg {
+    width: 18px;
+    height: 38px;
+    top: 18px;
+    transform-origin: 9px 2px;
+    transform-style: preserve-3d;
+    transition: transform 0.25s ease;
+  }
+  .v-leg.left  { left: -20px; }
+  .v-leg.right { left: 2px; }
+  .v-leg .vf-front  { width:18px; height:38px; transform: translateZ(9px); background: linear-gradient(180deg, #273240 0%, #273240 38%, #f2bfa0 38%, #f2bfa0 70%, #f8fafc 70%, #f8fafc 80%, #374151 80%, #374151 92%, #ffffff 92%, #ffffff 100%); }
+  .v-leg .vf-back   { width:18px; height:38px; transform: rotateY(180deg) translateZ(9px); background: linear-gradient(180deg, #1f2834 0%, #1f2834 38%, #e3ad8c 38%, #e3ad8c 70%, #e2e8f0 70%, #e2e8f0 80%, #1f2937 80%, #1f2937 92%, #e2e8f0 92%, #e2e8f0 100%); }
+  .v-leg .vf-left   { width:18px; height:38px; transform: rotateY(-90deg) translateZ(9px); background: linear-gradient(180deg, #222c39 0%, #222c39 38%, #e7b08e 38%, #e7b08e 70%, #f1f5f9 70%, #f1f5f9 80%, #2d3748 80%, #2d3748 92%, #f1f5f9 92%, #f1f5f9 100%); }
+  .v-leg .vf-right  { width:18px; height:38px; transform: rotateY(90deg) translateZ(9px); background: linear-gradient(180deg, #222c39 0%, #222c39 38%, #e7b08e 38%, #e7b08e 70%, #f1f5f9 70%, #f1f5f9 80%, #2d3748 80%, #2d3748 92%, #f1f5f9 92%, #f1f5f9 100%); }
+  .v-leg .vf-top    { width:18px; height:18px; top:10px; transform: rotateX(90deg) translateZ(19px); background: #273240; }
+  .v-leg .vf-bottom { width:18px; height:18px; top:10px; transform: rotateX(-90deg) translateZ(19px); background: #cbd5e1; }
+
+  /* Limb animations when active */
+  .char-sprite.anim-happy .v-arm.left,
+  .char-sprite.anim-jump .v-arm.left  { animation: limbSwingA 0.45s ease-in-out infinite alternate; }
+  .char-sprite.anim-happy .v-arm.right,
+  .char-sprite.anim-jump .v-arm.right { animation: limbSwingB 0.45s ease-in-out infinite alternate; }
+  .char-sprite.anim-run .v-arm.left,
+  .char-sprite.anim-run .v-leg.right  { animation: limbSwingA 0.25s ease-in-out infinite alternate; }
+  .char-sprite.anim-run .v-arm.right,
+  .char-sprite.anim-run .v-leg.left   { animation: limbSwingB 0.25s ease-in-out infinite alternate; }
+
+  @keyframes limbSwingA {
+    from { transform: rotateX(-28deg); }
+    to   { transform: rotateX(28deg); }
+  }
+  @keyframes limbSwingB {
+    from { transform: rotateX(28deg); }
+    to   { transform: rotateX(-28deg); }
   }
 
   @keyframes charIdle {
@@ -721,6 +945,7 @@
       </div>
       <div class="hud-right">
         <div class="coin-pill" id="coinPill">🪙 <span id="coinVal">100</span></div>
+        <button class="settings-btn" id="btnSettings" title="설정">⚙️</button>
       </div>
     </div>
     <div class="xp-row">
@@ -742,7 +967,111 @@
 
     <div class="char-arena" id="charArena" title="터치해서 쓰다듬기">
       <div class="char-shadow" id="charShadow"></div>
-      <img src="character.png" alt="정태연" class="char-sprite" id="charSprite">
+      <img src="character.png" alt="정태연" class="char-2d-img" id="char2d" style="display: none;">
+      <div class="char-sprite" id="charSprite">
+        <div class="voxel-rig" id="voxelRig">
+          <!-- Head -->
+          <div class="vbox v-head">
+            <div class="vface vf-front">
+              <svg viewBox="0 0 56 52" width="56" height="52" shape-rendering="crispEdges">
+                <rect width="56" height="52" fill="#f2bfa0"/>
+                <!-- Hair bangs -->
+                <rect x="0" y="0" width="56" height="14" fill="#2d221e"/>
+                <rect x="0" y="14" width="6" height="10" fill="#2d221e"/>
+                <rect x="50" y="14" width="6" height="10" fill="#2d221e"/>
+                <rect x="8" y="14" width="6" height="4" fill="#2d221e"/>
+                <rect x="18" y="14" width="7" height="5" fill="#2d221e"/>
+                <rect x="30" y="14" width="8" height="4" fill="#2d221e"/>
+                <rect x="42" y="14" width="6" height="5" fill="#2d221e"/>
+                <!-- Eyebrows -->
+                <rect x="10" y="21" width="10" height="3" fill="#4a372f"/>
+                <rect x="36" y="21" width="10" height="3" fill="#4a372f"/>
+                <!-- Eyes -->
+                <rect x="11" y="26" width="8" height="6" fill="#1e1614"/>
+                <rect x="12" y="27" width="3" height="3" fill="#ffffff"/>
+                <rect x="37" y="26" width="8" height="6" fill="#1e1614"/>
+                <rect x="38" y="27" width="3" height="3" fill="#ffffff"/>
+                <!-- Cheeks & Nose & Mouth -->
+                <rect x="8" y="34" width="5" height="3" fill="#f09c82"/>
+                <rect x="43" y="34" width="5" height="3" fill="#f09c82"/>
+                <rect x="25" y="34" width="6" height="3" fill="#dfa07e"/>
+                <rect x="22" y="42" width="12" height="3" fill="#c97a63"/>
+              </svg>
+            </div>
+            <div class="vface vf-back"></div>
+            <div class="vface vf-left"></div>
+            <div class="vface vf-right"></div>
+            <div class="vface vf-top"></div>
+            <div class="vface vf-bottom"></div>
+          </div>
+          <!-- Torso -->
+          <div class="vbox v-torso">
+            <div class="vface vf-front">
+              <svg viewBox="0 0 44 44" width="44" height="44" shape-rendering="crispEdges">
+                <rect width="44" height="44" fill="#1f2b38"/>
+                <!-- Hood strings -->
+                <rect x="17" y="4" width="2" height="14" fill="#94a3b8"/>
+                <rect x="25" y="4" width="2" height="14" fill="#94a3b8"/>
+                <!-- Crossbody strap -->
+                <polygon points="0,0 7,0 44,37 44,44 37,44 0,7" fill="#0f172a"/>
+                <!-- Pocket -->
+                <rect x="10" y="28" width="24" height="12" fill="#17212c"/>
+              </svg>
+            </div>
+            <div class="vface vf-back"></div>
+            <div class="vface vf-left"></div>
+            <div class="vface vf-right"></div>
+            <div class="vface vf-top"></div>
+            <div class="vface vf-bottom"></div>
+          </div>
+          <!-- Hood on back -->
+          <div class="vbox v-hood">
+            <div class="vface vf-front"></div>
+            <div class="vface vf-back"></div>
+            <div class="vface vf-left"></div>
+            <div class="vface vf-right"></div>
+            <div class="vface vf-top"></div>
+            <div class="vface vf-bottom"></div>
+          </div>
+          <!-- Left Arm -->
+          <div class="vbox v-arm left">
+            <div class="vface vf-front"></div>
+            <div class="vface vf-back"></div>
+            <div class="vface vf-left"></div>
+            <div class="vface vf-right"></div>
+            <div class="vface vf-top"></div>
+            <div class="vface vf-bottom"></div>
+          </div>
+          <!-- Right Arm -->
+          <div class="vbox v-arm right">
+            <div class="vface vf-front"></div>
+            <div class="vface vf-back"></div>
+            <div class="vface vf-left"></div>
+            <div class="vface vf-right"></div>
+            <div class="vface vf-top"></div>
+            <div class="vface vf-bottom"></div>
+          </div>
+          <!-- Left Leg -->
+          <div class="vbox v-leg left">
+            <div class="vface vf-front"></div>
+            <div class="vface vf-back"></div>
+            <div class="vface vf-left"></div>
+            <div class="vface vf-right"></div>
+            <div class="vface vf-top"></div>
+            <div class="vface vf-bottom"></div>
+          </div>
+          <!-- Right Leg -->
+          <div class="vbox v-leg right">
+            <div class="vface vf-front"></div>
+            <div class="vface vf-back"></div>
+            <div class="vface vf-left"></div>
+            <div class="vface vf-right"></div>
+            <div class="vface vf-top"></div>
+            <div class="vface vf-bottom"></div>
+          </div>
+        </div>
+      </div>
+      <div class="drag-hint">🔄 3D 드래그 · 터치 쓰다듬기</div>
     </div>
   </main>
 
@@ -808,6 +1137,7 @@
 <script>
 (() => {
   const KEYS = {
+    viewMode: 'rt_view_mode',
     lv: 'rt_lv',
     xp: 'rt_xp',
     hunger: 'rt_hunger',
@@ -840,6 +1170,7 @@
   }
 
   const state = {
+    viewMode: readStr(KEYS.viewMode, '3d'),
     lv: readNum(KEYS.lv, 1),
     xp: readNum(KEYS.xp, 0),
     hunger: readNum(KEYS.hunger, 80),
@@ -885,7 +1216,8 @@
       sleeping: KEYS.sleeping,
       jobId: KEYS.jobId,
       jobEnd: KEYS.jobEnd,
-      lastTick: KEYS.lastTick
+      lastTick: KEYS.lastTick,
+      viewMode: KEYS.viewMode
     };
     state.lastTick = Date.now();
     localStorage.setItem(KEYS.lastTick, String(state.lastTick));
@@ -951,6 +1283,9 @@
   const speech = document.getElementById('speech');
   const charArena = document.getElementById('charArena');
   const charSprite = document.getElementById('charSprite');
+  const char2d = document.getElementById('char2d');
+  const dragHint = document.getElementById('dragHint');
+  const btnSettings = document.getElementById('btnSettings');
 
   const barHunger = document.getElementById('barHunger');
   const valHunger = document.getElementById('valHunger');
@@ -1011,10 +1346,11 @@
 
   function playCharAnim(cls) {
     if (state.sleeping) return;
-    charSprite.classList.remove('anim-jump', 'anim-eat', 'anim-happy', 'anim-run', 'anim-shake');
-    void charSprite.offsetWidth;
-    charSprite.classList.add(cls);
-    setTimeout(() => charSprite.classList.remove(cls), 900);
+    const target = state.viewMode === '2d' ? char2d : charSprite;
+    target.classList.remove('anim-jump', 'anim-eat', 'anim-happy', 'anim-run', 'anim-shake');
+    void target.offsetWidth;
+    target.classList.add(cls);
+    setTimeout(() => target.classList.remove(cls), 900);
   }
 
   function spawnParticle(text, color = '#ff2d55', offsetX = 0, offsetY = 0) {
@@ -1071,6 +1407,19 @@
 
     actionCount.textContent = `돌봄 ${state.actions}회`;
 
+    // View mode 2D / 3D application
+    if (state.viewMode === '2d') {
+      charArena.classList.add('mode-2d');
+      char2d.style.display = 'block';
+      charSprite.style.display = 'none';
+      charArena.style.cursor = 'pointer';
+    } else {
+      charArena.classList.remove('mode-2d');
+      char2d.style.display = 'none';
+      charSprite.style.display = 'flex';
+      charArena.style.cursor = 'grab';
+    }
+
     if (state.sleeping) {
       stage.classList.add('sleeping');
       charSprite.classList.add('anim-sleep');
@@ -1117,7 +1466,55 @@
     render();
   }
 
-  charArena.addEventListener('click', doPet);
+  // 3D Voxel Drag Rotation + Tap to Pet
+  const voxelRig = document.getElementById('voxelRig');
+  let rotX = -8;
+  let rotY = -20;
+  let dragging = false;
+  let startX = 0;
+  let startY = 0;
+  let movedDist = 0;
+
+  function applyRigTransform() {
+    voxelRig.style.transform = `rotateX(${rotX}deg) rotateY(${rotY}deg)`;
+  }
+
+  charArena.addEventListener('pointerdown', (e) => {
+    if (state.viewMode === '2d') return;
+    dragging = true;
+    startX = e.clientX;
+    startY = e.clientY;
+    movedDist = 0;
+    voxelRig.style.transition = 'none';
+    charArena.setPointerCapture(e.pointerId);
+  });
+
+  charArena.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const dx = e.clientX - startX;
+    const dy = e.clientY - startY;
+    movedDist += Math.hypot(dx, dy);
+    startX = e.clientX;
+    startY = e.clientY;
+    rotY += dx * 0.75;
+    rotX = clamp(rotX - dy * 0.45, -38, 32);
+    applyRigTransform();
+  });
+
+  charArena.addEventListener('pointerup', () => {
+    if (!dragging) return;
+    dragging = false;
+    voxelRig.style.transition = 'transform 0.2s ease';
+    if (movedDist < 8) {
+      doPet();
+    }
+  });
+
+  charArena.addEventListener('click', (e) => {
+    if (state.viewMode === '2d') {
+      doPet();
+    }
+  });
 
   // Sleep Toggle
   btnSleep.addEventListener('click', () => {
@@ -1176,6 +1573,42 @@
         `;
         btn.addEventListener('click', () => handleFeed(item));
         sheetGrid.appendChild(btn);
+      });
+    } else if (mode === 'settings') {
+      sheetTitle.textContent = '⚙️ 환경 설정';
+      const card = document.createElement('div');
+      card.className = 'settings-card';
+      card.innerHTML = `
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">캐릭터 그래픽 모드</div>
+            <div class="settings-sub">원조 2D 도트 또는 360도 3D 복셀 선택</div>
+          </div>
+          <div class="toggle-group">
+            <button class="toggle-opt ${state.viewMode === '2d' ? 'active' : ''}" id="toggle2D">2D 도트</button>
+            <button class="toggle-opt ${state.viewMode === '3d' ? 'active' : ''}" id="toggle3D">3D 복셀</button>
+          </div>
+        </div>
+      `;
+      sheetGrid.appendChild(card);
+
+      const btn2d = card.querySelector('#toggle2D');
+      const btn3d = card.querySelector('#toggle3D');
+      btn2d.addEventListener('click', () => {
+        state.viewMode = '2d';
+        saveState(['viewMode']);
+        render();
+        btn2d.classList.add('active');
+        btn3d.classList.remove('active');
+        setSpeech('원조 2D 도트 감성으로 바꿨어! 👾');
+      });
+      btn3d.addEventListener('click', () => {
+        state.viewMode = '3d';
+        saveState(['viewMode']);
+        render();
+        btn3d.classList.add('active');
+        btn2d.classList.remove('active');
+        setSpeech('3D 복셀 모드로 전환 완료! 🔄');
       });
     } else if (mode === 'play') {
       sheetTitle.textContent = '🕹️ 놀아주기';
@@ -1501,6 +1934,7 @@
   btnFeed.addEventListener('click', () => openSheet('feed'));
   btnPlay.addEventListener('click', () => openSheet('play'));
   btnStudy.addEventListener('click', () => openSheet('study'));
+  btnSettings.addEventListener('click', () => openSheet('settings'));
   btnWork.addEventListener('click', () => {
     if (state.jobId) {
       if (!claimFinishedJobIfReady()) {
