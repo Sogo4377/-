@@ -1,0 +1,16 @@
+{
+  "name": "정태연 키우기",
+  "short_name": "정태연 키우기",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0b1224",
+  "theme_color": "#1c2a76",
+  "icons": [
+    {
+      "src": "apple-touch-icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
