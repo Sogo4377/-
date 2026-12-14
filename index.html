@@ -943,6 +943,194 @@
     grid-column: 1 / -1;
   }
 
+  /* Part-time Mission Banner & Modal */
+  .mission-banner {
+    display: none;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #ff3b30, #ff9500);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 800;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 6px 18px rgba(255, 59, 48, 0.35);
+    z-index: 4;
+    animation: missionPulse 0.9s ease-in-out infinite alternate;
+    font-family: inherit;
+  }
+  .mission-banner.show {
+    display: inline-flex;
+  }
+  .mission-banner:active {
+    transform: scale(0.95);
+  }
+  @keyframes missionPulse {
+    from { transform: scale(1); box-shadow: 0 6px 16px rgba(255, 59, 48, 0.3); }
+    to { transform: scale(1.04); box-shadow: 0 8px 22px rgba(255, 149, 0, 0.5); }
+  }
+
+  .mission-card {
+    width: 100%;
+    max-width: 360px;
+    background: var(--sheet-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 28px;
+    padding: 20px;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.28);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .mission-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .mission-badge {
+    font-size: 11px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(255, 59, 48, 0.16);
+    color: #ff3b30;
+  }
+  .mission-timer-txt {
+    font-size: 14px;
+    font-weight: 800;
+    color: #ff3b30;
+    font-variant-numeric: tabular-nums;
+  }
+  .mission-timer-track {
+    width: 100%;
+    height: 8px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    overflow: hidden;
+  }
+  .mission-timer-fill {
+    height: 100%;
+    width: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #ff3b30, #ff9500);
+    transition: width 0.05s linear;
+  }
+  .mission-title {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--text-main);
+    line-height: 1.3;
+  }
+  .mission-sub {
+    font-size: 13px;
+    color: var(--text-muted);
+    line-height: 1.4;
+  }
+  .mission-body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .mission-tap-btn {
+    width: 100%;
+    height: 68px;
+    border-radius: 20px;
+    border: none;
+    background: #007aff;
+    color: #fff;
+    font-family: inherit;
+    font-size: 18px;
+    font-weight: 800;
+    cursor: pointer;
+    box-shadow: 0 8px 20px rgba(0, 122, 255, 0.3);
+    transition: transform 0.06s ease;
+  }
+  .mission-tap-btn:active {
+    transform: scale(0.94);
+  }
+  .timing-track {
+    position: relative;
+    width: 100%;
+    height: 36px;
+    border-radius: 14px;
+    background: var(--pill-bg);
+    border: 1px solid var(--glass-border);
+    overflow: hidden;
+  }
+  .timing-zone {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    background: rgba(22, 163, 74, 0.45);
+    border-left: 2px solid #16a34a;
+    border-right: 2px solid #16a34a;
+  }
+  .timing-needle {
+    position: absolute;
+    top: 2px;
+    bottom: 2px;
+    width: 6px;
+    border-radius: 4px;
+    background: #ff3b30;
+    transform: translateX(-50%);
+    box-shadow: 0 0 8px rgba(255, 59, 48, 0.7);
+  }
+  .quiz-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .quiz-opt {
+    padding: 14px 10px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: var(--card-item-bg);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .quiz-opt:active {
+    transform: scale(0.95);
+  }
+  .reflex-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .reflex-btn {
+    height: 60px;
+    border-radius: 16px;
+    border: 1px solid var(--glass-border);
+    background: var(--card-item-bg);
+    color: var(--text-main);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+  .reflex-btn.trap {
+    border-color: rgba(255, 59, 48, 0.35);
+    background: rgba(255, 59, 48, 0.1);
+  }
+  .reflex-btn.good {
+    border-color: rgba(22, 163, 74, 0.35);
+    background: rgba(22, 163, 74, 0.12);
+  }
+  .reflex-btn:active {
+    transform: scale(0.92);
+  }
+
   /* Floating Particles */
   .particle {
     position: absolute;
@@ -1388,6 +1576,11 @@
 
     <div class="speech" id="speech">안녕! 나 배고프면 맛있는 거 사줄 거지?</div>
 
+    <button type="button" class="mission-banner" id="missionBanner">
+      <span>⚡ 돌발 미션 도착!</span>
+      <span id="missionBannerTimer">12초</span>
+    </button>
+
     <div class="char-arena" id="charArena" title="터치해서 쓰다듬기">
       <div class="blood-puddle" id="bloodPuddle"></div>
       <div class="char-shadow" id="charShadow"></div>
@@ -1585,6 +1778,22 @@
   </div>
 </div>
 
+<!-- Extreme Part-Time Mission Overlay -->
+<div class="intro-overlay hidden" id="missionOverlay">
+  <div class="mission-card">
+    <div class="mission-head">
+      <span class="mission-badge" id="missionBadge">🔥 극악 돌발 미션</span>
+      <span class="mission-timer-txt" id="missionTimerTxt">3.0초</span>
+    </div>
+    <div class="mission-timer-track">
+      <div class="mission-timer-fill" id="missionTimerFill"></div>
+    </div>
+    <div class="mission-title" id="missionTitle">미션 제목</div>
+    <div class="mission-sub" id="missionSub">설명</div>
+    <div class="mission-body" id="missionBody"></div>
+  </div>
+</div>
+
 <!-- Bottom Sheet -->
 <div class="sheet-backdrop" id="sheetBackdrop">
   <div class="sheet" id="sheet">
@@ -1716,10 +1925,15 @@
 
   const JOBS = [
     { id: 'flyer', emoji: '📄', name: '전단지 알바', secs: 0, energy: 6, coins: 30, xp: 12, desc: '즉시 완료 · 에너지 -6 · +30코인', line: '전단지 순삭하고 30코인 벌었어! 📄' },
+    { id: 'lunch', emoji: '🏫', name: '급식실 배식 도우미', secs: 45, energy: 8, coins: 45, xp: 18, desc: '45초 방치 가능 · 에너지 -8 · +45코인', line: '반찬 넉넉히 퍼주고 시급 챙긴다 🏫' },
     { id: 'cvs', emoji: '🏪', name: '편의점 알바', secs: 60, energy: 10, coins: 65, xp: 22, desc: '1분 방치 가능 · 에너지 -10 · +65코인', line: '편의점 출근! 1분 뒤에 시급 받아올게 🏪' },
+    { id: 'laundry', emoji: '🧺', name: '동네 빨래방 정리', secs: 120, energy: 12, coins: 100, xp: 30, desc: '2분 방치 가능 · 에너지 -12 · +100코인', line: '건조기 돌려놓고 수건 각 잡는 중 🧺' },
     { id: 'dogwalk', emoji: '🐶', name: '강아지 산책 알바', secs: 180, energy: 16, coins: 150, xp: 40, desc: '3분 방치 가능 · 에너지 -16 · +150코인', line: '댕댕이랑 뛰고 시급 챙겨올게! 🐶' },
     { id: 'burger', emoji: '🍔', name: '패스트푸드 알바', secs: 300, energy: 22, coins: 280, xp: 65, desc: '5분 방치 가능 · 에너지 -22 · +280코인', line: '감튀 100인분 튀기고 올게! 🍔' },
+    { id: 'cafe', emoji: '☕', name: '카페 마감 알바', secs: 420, energy: 26, coins: 420, xp: 85, desc: '7분 방치 가능 · 에너지 -26 · +420코인', line: '아아 50잔 만들고 마감 청소 간다 ☕' },
     { id: 'delivery', emoji: '🛵', name: '동네 배달 라이더', secs: 600, energy: 30, coins: 600, xp: 110, desc: '10분 방치 가능 · 에너지 -30 · +600코인', line: '안전운전으로 대박 벌고 올게 🛵' },
+    { id: 'mascot', emoji: '🎪', name: '행사장 인형탈 알바', secs: 900, energy: 34, coins: 950, xp: 155, desc: '15분 방치 가능 · 에너지 -34 · +950코인', line: '인형탈 쓰고 애들이랑 하이파이브 중 🎪' },
+    { id: 'extra', emoji: '🎬', name: '엑스트라 단역 출연', secs: 1200, energy: 36, coins: 1250, xp: 190, desc: '20분 방치 가능 · 에너지 -36 · +1250코인', line: '지나가는 행인1 연기 대성공하고 정산받는다 🎬' },
     { id: 'warehouse', emoji: '📦', name: '물류센터 상하차', secs: 1800, energy: 38, coins: 1500, xp: 220, desc: '30분 방치 가능 · 에너지 -38 · +1500코인', line: '허리 조심하면서 대박 정산 노린다 📦' }
   ];
 
@@ -1734,19 +1948,29 @@
 
   const FOODS = [
     { emoji: '🍙', name: '삼각김밥', cost: 0, hunger: 18, energy: 4, xp: 8, desc: '포만감 +18 · 무료 간식', line: '편의점 삼각김밥은 국룰이지 🍙' },
+    { emoji: '🌭', name: '편의점 핫도그', cost: 15, hunger: 22, fun: 5, xp: 10, desc: '포만감 +22 · 즐거움 +5', line: '케첩 머스타드 듬뿍 뿌려 먹음 🌭' },
     { emoji: '🍢', name: '학원 앞 떡볶이', cost: 20, hunger: 28, fun: 8, xp: 15, desc: '포만감 +28 · 즐거움 +8', line: '매콤달콤해서 힘 난다! 🍢' },
+    { emoji: '⚡', name: '에너지 드링크', cost: 25, hunger: 5, energy: 32, xp: 14, desc: '에너지 +32 · 각성!', line: '카페인 풀충전 완료 ⚡' },
+    { emoji: '🍨', name: '탕후루 & 아이스크림', cost: 28, hunger: 12, fun: 22, xp: 16, desc: '포만감 +12 · 즐거움 +22', line: '바삭달달해서 당 충전 끝! 🍨' },
+    { emoji: '🧋', name: '흑당 버블티', cost: 30, hunger: 15, fun: 18, energy: 10, xp: 18, desc: '포만감 +15 · 즐거움 +18 · 에너지 +10', line: '타피오카 펄 쫀득하니 최고 🧋' },
+    { emoji: '🍓', name: '딸기 생크림 케이크', cost: 35, hunger: 20, fun: 24, xp: 20, desc: '포만감 +20 · 즐거움 +24', line: '달달해서 기분 확 풀린다 🍓' },
     { emoji: '🍔', name: '수제 치즈버거', cost: 40, hunger: 40, fun: 12, energy: 8, xp: 24, desc: '포만감 +40 · 즐거움 +12', line: '와 진짜 맛있네 ㅋㅋ 최고!' },
     { emoji: '🍜', name: '마라탕 풀토핑', cost: 60, hunger: 55, fun: 18, xp: 35, desc: '포만감 +55 · 즐거움 +18', line: '분모자랑 꿔바로우까지 완벽 🔥' },
-    { emoji: '🍓', name: '딸기 생크림 케이크', cost: 35, hunger: 20, fun: 24, xp: 20, desc: '포만감 +20 · 즐거움 +24', line: '달달해서 기분 확 풀린다 🍓' },
-    { emoji: '⚡', name: '에너지 드링크', cost: 25, hunger: 5, energy: 32, xp: 14, desc: '에너지 +32 · 각성!', line: '카페인 풀충전 완료 ⚡' }
+    { emoji: '🍕', name: '페퍼로니 피자', cost: 75, hunger: 62, fun: 22, xp: 40, desc: '포만감 +62 · 즐거움 +22', line: '치즈 쭈욱 늘어나는 거 미쳤다 🍕' },
+    { emoji: '🍗', name: '반반 치킨 한 마리', cost: 85, hunger: 70, fun: 25, energy: 10, xp: 45, desc: '포만감 +70 · 즐거움 +25 · 에너지 +10', line: '후라이드 반 양념 반은 진리 🍗' }
   ];
 
   const PLAYS = [
     { emoji: '🎤', name: '코인노래방 100점', energy: 14, fun: 28, coins: 35, xp: 24, desc: '에너지 -14 · +35코인 · 즐거움 +28', line: '고음 찢었다!! 서비스 2곡 더 받음 🎤' },
     { emoji: '🎮', name: '피시방 랭크전', energy: 16, fun: 30, coins: 30, xp: 26, desc: '에너지 -16 · +30코인 · 즐거움 +30', line: '캐리하고 연승 중!! 티어 오른다 🎮' },
+    { emoji: '🏀', name: '방과후 3대3 농구', energy: 15, fun: 26, coins: 32, xp: 24, desc: '에너지 -15 · +32코인 · 즐거움 +26', line: '버저비터 꽂고 음료수 내기 이겼다 🏀' },
+    { emoji: '📸', name: '인생네컷 찍기', energy: 6, fun: 22, coins: 15, xp: 16, desc: '에너지 -6 · +15코인 · 즐거움 +22', line: '포즈 장인 등극! 잘 나와서 뿌듯 📸' },
+    { emoji: '🛍️', name: '친구랑 쇼핑몰 구경', energy: 12, fun: 24, coins: 20, xp: 20, desc: '에너지 -12 · +20코인 · 즐거움 +24', line: '아이쇼핑만 해도 시간 순삭이네 🛍️' },
     { emoji: '🍜', name: '야자 째고 컵라면', energy: 10, fun: 25, coins: 0, xp: 22, risk: { rate: 0.6, winCoins: 60, winHunger: 25, fine: 75, winLine: '담 넘어서 육개장 사발면 클리어 🍜', loseLine: '교문 앞에서 학생주임 쌤이랑 눈 마주침;; -75코인 💀' }, desc: '성공(60%) +60코인 · 실패 시 벌금 -75', line: '' },
     { emoji: '🍫', name: '동생 간식 서리', energy: 8, fun: 24, coins: 0, xp: 20, risk: { rate: 0.6, winCoins: 55, winHunger: 20, fine: 70, winLine: '몰래 빼먹기 성공!! 개꿀 🍫', loseLine: '동생한테 딱 걸려서 합의금 뜯김 💸' }, desc: '성공(60%) +55코인 · 실패 시 합의금 -70', line: '' },
     { emoji: '📱', name: '수업 중 몰래 게임', energy: 6, fun: 28, coins: 0, xp: 22, risk: { rate: 0.55, winCoins: 70, winHunger: 0, fine: 85, winLine: '안 걸리고 랭크전 이겼다 ㅋㅋ 📱', loseLine: '선생님한테 압수당하고 벌금행 🚨' }, desc: '성공(55%) +70코인 · 실패 시 벌금 -85', line: '' },
+    { emoji: '🏃', name: '복도 전력질주 내기', energy: 14, fun: 26, coins: 0, xp: 22, risk: { rate: 0.55, winCoins: 55, winHunger: 0, fine: 65, winLine: '1등 찍고 간식 내기 이겼다 ㅋㅋ 🏃', loseLine: '교무실 앞 미끄러져서 복도 당번 당첨 -65코인 💀' }, desc: '성공(55%) +55코인 · 실패 시 벌금 -65', line: '' },
+    { emoji: '🍦', name: '쌤 심부름하고 잔돈 킵', energy: 8, fun: 22, coins: 0, xp: 20, risk: { rate: 0.5, winCoins: 65, winHunger: 0, fine: 80, winLine: '수고비로 아이스크림 값 받았다! 🍦', loseLine: '영수증 검사에 딱 걸려서 원금+벌금 -80코인 💸' }, desc: '성공(50%) +65코인 · 실패 시 벌금 -80', line: '' },
     { emoji: '🎱', name: '친구랑 볼링 한 판', energy: 18, fun: 30, coins: 40, xp: 28, desc: '에너지 -18 · +40코인 · 즐거움 +30', line: '터키 치고 내기 이겼다 ㅋㅋ 🎱' },
     { emoji: '🌙', name: '동네 밤마실 산책', energy: 10, fun: 20, coins: 20, xp: 18, desc: '에너지 -10 · +20코인 · 즐거움 +20', line: '바람 쐬니까 기분 확 트인다 🌙' }
   ];
@@ -1783,6 +2007,15 @@
   const dragHint = document.getElementById('dragHint');
   const btnSettings = document.getElementById('btnSettings');
   const metaThemeColor = document.getElementById('metaThemeColor');
+  const missionBanner = document.getElementById('missionBanner');
+  const missionBannerTimer = document.getElementById('missionBannerTimer');
+  const missionOverlay = document.getElementById('missionOverlay');
+  const missionBadge = document.getElementById('missionBadge');
+  const missionTimerTxt = document.getElementById('missionTimerTxt');
+  const missionTimerFill = document.getElementById('missionTimerFill');
+  const missionTitle = document.getElementById('missionTitle');
+  const missionSub = document.getElementById('missionSub');
+  const missionBody = document.getElementById('missionBody');
   const bgmAudio = document.getElementById('bgmAudio');
   const babbleAudios = [
     document.getElementById('babble1'),
@@ -1836,8 +2069,13 @@
   const STUDIES = [
     { emoji: '📐', name: '수학 문제집 풀기', energy: 12, fun: -6, coins: 25, xp: 50, desc: '에너지 -12 · XP +50 · +25코인', line: '오늘 할당량 깔끔하게 다 풀었다! 📐' },
     { emoji: '📖', name: '영단어 50개 암기', energy: 8, fun: -4, coins: 18, xp: 35, desc: '에너지 -8 · XP +35 · +18코인', line: '단어 외우니까 뇌가 커지는 기분 📖' },
+    { emoji: '🔬', name: '과학 실험 보고서', energy: 14, fun: -5, coins: 32, xp: 58, desc: '에너지 -14 · XP +58 · +32코인', line: '그래프랑 결론까지 깔끔하게 완성! 🔬' },
+    { emoji: '🌏', name: '한국사 연표 정리', energy: 10, fun: -4, coins: 22, xp: 42, desc: '에너지 -10 · XP +42 · +22코인', line: '왕 이름이랑 연도 머리에 쏙 박힘 🌏' },
+    { emoji: '🗣️', name: '영어 말하기 수행 연습', energy: 9, fun: -3, coins: 20, xp: 38, desc: '에너지 -9 · XP +38 · +20코인', line: '발음 굴리기 완료! 자신감 붙었다 🗣️' },
     { emoji: '📝', name: '시험 10분 전 벼락치기', energy: 16, fun: -8, coins: 45, xp: 70, desc: '에너지 -16 · XP +70 · +45코인', line: '아드레날린 폭발! 방금 본 거 시험에 다 나옴 📝' },
+    { emoji: '📚', name: '스터디카페 3시간 컷', energy: 20, fun: -8, coins: 55, xp: 80, desc: '에너지 -20 · XP +80 · +55코인', line: '백색소음 들으면서 3시간 풀집중 완료 📚' },
     { emoji: '🏫', name: '수행평가 밤샘 마감', energy: 22, fun: -10, coins: 60, xp: 85, desc: '에너지 -22 · XP +85 · +60코인', line: '제출 마감 1분 전 세이브!! 🏫' },
+    { emoji: '✏️', name: '친구 숙제 배껴쓰기', energy: 4, fun: 8, coins: 0, xp: 25, risk: { rate: 0.5, winCoins: 40, winHunger: 0, fine: 55, winLine: '감쪽같이 내 글씨로 바꿔 제출 성공! ✏️', loseLine: '오타까지 똑같이 베껴서 0점 처리 -55코인 💀' }, desc: '성공(50%) +40코인 · 실패 시 -55코인', line: '' },
     { emoji: '😴', name: '수업 중 턱 괴고 꿀잠', energy: 0, fun: 16, coins: 0, xp: 15, risk: { rate: 0.5, winCoins: 35, winHunger: 0, fine: 50, winLine: '완벽한 자세로 20분 꿀잠 성공 😴', loseLine: '쌤 분필에 이마 맞고 일어남;; -50코인 💥' }, desc: '성공(50%) +35코인 · 실패 시 분필 맞고 -50', line: '' },
     { emoji: '🫣', name: '책 펴고 몰래 딴짓', energy: 6, fun: 26, coins: 0, xp: 20, risk: { rate: 0.55, winCoins: 50, winHunger: 0, fine: 60, winLine: '안 걸리고 몰래 놀기 성공! 개꿀 🫣', loseLine: '책만 펴놓은 거 딱 걸려서 용돈 압수 -60코인 😭' }, desc: '성공(55%) +50코인 · 실패 시 -60코인', line: '' }
   ];
@@ -2071,6 +2309,10 @@
     titleText.textContent = TITLES[titleIdx];
 
     coinVal.textContent = state.coins.toLocaleString();
+    const coinPill = document.getElementById('coinPill');
+    if (coinPill) {
+      coinPill.style.color = state.coins < 0 ? '#ff3b30' : '';
+    }
     const need = xpNeeded(state.lv);
     xpLabel.textContent = `XP ${state.xp} / ${need}`;
     xpFill.style.width = `${Math.min(100, (state.xp / need) * 100)}%`;
@@ -2218,10 +2460,57 @@
   });
 
   // Check job countdown & idle collapse/death every 1s
+  let missionNextAt = 0;
+  let missionOfferEndAt = 0;
+  let missionActive = false;
+  let missionCleanup = null;
+
+  function clearMissionOffer() {
+    missionOfferEndAt = 0;
+    missionBanner.classList.remove('show');
+  }
+
+  function scheduleNextMission(delayMs = 12000) {
+    if (state.jobId && state.jobEnd - Date.now() > 4000) {
+      missionNextAt = Date.now() + delayMs;
+    } else {
+      missionNextAt = 0;
+    }
+  }
+
   setInterval(() => {
     if (isDead) return;
     if (state.jobId) {
+      const remMs = state.jobEnd - Date.now();
+      if (remMs <= 0) {
+        clearMissionOffer();
+      } else if (!missionActive && introOverlay.classList.contains('hidden')) {
+        if (missionOfferEndAt > 0) {
+          const left = Math.ceil((missionOfferEndAt - Date.now()) / 1000);
+          if (left <= 0) {
+            clearMissionOffer();
+            state.coins -= 20;
+            playCharAnim('anim-shake');
+            spawnParticle('🚨 미션 무시 -20', '#ff3b30', 0, -10);
+            setSpeech('돌발 미션 째다가 사장님한테 혼났어 ㅠㅠ (-20코인)');
+            saveState(['coins']);
+            scheduleNextMission(14000);
+          } else {
+            missionBannerTimer.textContent = `${left}초`;
+          }
+        } else if (missionNextAt > 0 && Date.now() >= missionNextAt && remMs > 5000) {
+          missionOfferEndAt = Date.now() + 12000;
+          missionBannerTimer.textContent = '12초';
+          missionBanner.classList.add('show');
+          missionNextAt = 0;
+        } else if (missionNextAt === 0 && missionOfferEndAt === 0 && remMs > 6000) {
+          scheduleNextMission(4000);
+        }
+      }
       render();
+    } else {
+      clearMissionOffer();
+      missionNextAt = 0;
     }
     if (!state.sleeping && !state.jobId && introOverlay.classList.contains('hidden')) {
       if (!isCollapsed && Date.now() - lastActiveAt >= 60000) {
@@ -2547,6 +2836,24 @@
       runBtn.addEventListener('click', () => handleChuno(job, fine));
       sheetGrid.appendChild(runBtn);
 
+      const missionBtn = document.createElement('button');
+      missionBtn.className = 'item-card';
+      missionBtn.style.gridColumn = '1 / -1';
+      missionBtn.style.borderColor = 'rgba(255, 149, 0, 0.5)';
+      missionBtn.innerHTML = `
+        <div class="item-top">
+          <span class="item-emoji">🔥</span>
+          <span class="item-cost earn">+120~150코인 · 시간 단축</span>
+        </div>
+        <div class="item-name">⚡ 극악 돌발 미션 바로 도전하기</div>
+        <div class="item-desc">성공 시 대박 보너스+시간 단축 · 실패 시 마이너스 벌금!</div>
+      `;
+      missionBtn.addEventListener('click', () => {
+        closeSheet();
+        startExtremeMission();
+      });
+      sheetGrid.appendChild(missionBtn);
+
       const darkSchemes = [
         { emoji: '🍬', name: '카운터 젤리 슬쩍하기', rate: 0.65, winCoins: 50, fine: 75, desc: '성공(65%) +50코인 · 걸리면 -75코인' },
         { emoji: '💸', name: '몰래 시재 빼돌리기', rate: 0.45, winCoins: 180, fine: 160, desc: '성공(45%) +180코인 · 걸리면 즉시 해고&벌금 -160' },
@@ -2583,8 +2890,8 @@
       spawnParticle(`🕶️ 성공 +${scheme.winCoins}`, '#16a34a', 0, -10);
       setSpeech(`${scheme.name} 완벽 성공!! +${scheme.winCoins}코인 챙겼다 🕶️`);
     } else {
-      const actualFine = Math.min(state.coins, scheme.fine);
-      state.coins = Math.max(0, state.coins - scheme.fine);
+      const actualFine = scheme.fine;
+      state.coins -= scheme.fine;
       state.jobId = '';
       state.jobEnd = 0;
       state.fun = clamp(state.fun - 10, 0, 100);
@@ -2602,11 +2909,13 @@
   }
 
   function handleChuno(job, fine) {
-    const actualFine = Math.min(state.coins, fine);
-    state.coins = Math.max(0, state.coins - fine);
+    const actualFine = fine;
+    state.coins -= fine;
     state.fun = clamp(state.fun + 10, 0, 100);
     state.jobId = '';
     state.jobEnd = 0;
+    clearMissionOffer();
+    missionNextAt = 0;
     state.actions += 1;
     closeSheet();
     playCharAnim('anim-run');
@@ -2664,6 +2973,8 @@
     }
     state.jobId = item.id;
     state.jobEnd = Date.now() + item.secs * 1000;
+    clearMissionOffer();
+    scheduleNextMission(4000);
     closeSheet();
     playCharAnim('anim-jump');
     spawnParticle(`${item.emoji} 출근!`, '#007aff', 0, -5);
@@ -2678,7 +2989,7 @@
 
   function handleFeed(item) {
     if (state.coins < item.cost) {
-      setSpeech(`코인이 부족해! 놀아주기로 코인을 모아줘 🪙`);
+      setSpeech(state.coins < 0 ? `지금 빚이 ${Math.abs(state.coins).toLocaleString()}코인이라 못 사먹어... 알바해서 갚자 💸` : `코인이 부족해! 알바나 놀아주기로 코인을 모아줘 🪙`);
       closeSheet();
       return;
     }
@@ -2722,8 +3033,8 @@
         spawnParticle(`🕶️ +${item.risk.winCoins}`, '#16a34a', 0, -8);
         setSpeech(item.risk.winLine);
       } else {
-        const actualFine = Math.min(state.coins, item.risk.fine);
-        state.coins = Math.max(0, state.coins - item.risk.fine);
+        const actualFine = item.risk.fine;
+        state.coins -= item.risk.fine;
         playCharAnim('anim-shake');
         spawnParticle(`🚨 벌금 -${actualFine}`, '#ff3b30', 0, -8);
         setSpeech(item.risk.loseLine);
@@ -2776,8 +3087,8 @@
         spawnParticle(`🫣 +${item.risk.winCoins}`, '#16a34a', 0, -8);
         setSpeech(item.risk.winLine);
       } else {
-        const actualFine = Math.min(state.coins, item.risk.fine);
-        state.coins = Math.max(0, state.coins - item.risk.fine);
+        const actualFine = item.risk.fine;
+        state.coins -= item.risk.fine;
         playCharAnim('anim-shake');
         spawnParticle(`🚨 -${actualFine}`, '#ff3b30', 0, -8);
         setSpeech(item.risk.loseLine);
@@ -2796,6 +3107,275 @@
     saveState(['lv', 'xp', 'fun', 'energy', 'coins', 'actions', 'sleeping']);
     render();
   }
+
+  function finishExtremeMission(win, rewardCoins, rewardXp, cutSecs, fineCoins, winMsg, failMsg) {
+    if (!missionActive) return;
+    missionActive = false;
+    if (missionCleanup) {
+      missionCleanup();
+      missionCleanup = null;
+    }
+    missionOverlay.classList.add('hidden');
+    state.actions += 1;
+
+    if (win) {
+      state.coins += rewardCoins;
+      state.fun = clamp(state.fun + 10, 0, 100);
+      addXP(rewardXp);
+      if (state.jobId) {
+        state.jobEnd = Math.max(Date.now(), state.jobEnd - cutSecs * 1000);
+      }
+      playCharAnim('anim-happy');
+      spawnParticle(`🔥 +${rewardCoins}코인`, '#16a34a', -14, -10);
+      spawnParticle(`⏱️ -${cutSecs}초`, '#007aff', 24, -22);
+      setSpeech(winMsg);
+    } else {
+      state.coins -= fineCoins;
+      state.fun = clamp(state.fun - 10, 0, 100);
+      playCharAnim('anim-shake');
+      spawnParticle(`💀 -${fineCoins}코인`, '#ff3b30', 0, -10);
+      setSpeech(failMsg);
+    }
+    saveState(['lv', 'xp', 'coins', 'fun', 'jobEnd', 'actions']);
+    scheduleNextMission(12000);
+    render();
+    claimFinishedJobIfReady();
+  }
+
+  function startExtremeMission() {
+    if (missionActive || !state.jobId) return;
+    clearMissionOffer();
+    missionActive = true;
+    missionBody.innerHTML = '';
+    missionOverlay.classList.remove('hidden');
+
+    const type = Math.floor(Math.random() * 4);
+    let durationMs = 3000;
+    let startAt = performance.now();
+    let rafId = null;
+    let ended = false;
+
+    const cleanup = () => {
+      ended = true;
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+    missionCleanup = cleanup;
+
+    function startTimer(ms, onTimeout) {
+      durationMs = ms;
+      startAt = performance.now();
+      function tick(now) {
+        if (ended) return;
+        const left = Math.max(0, durationMs - (now - startAt));
+        missionTimerTxt.textContent = `${(left / 1000).toFixed(1)}초`;
+        missionTimerFill.style.width = `${(left / durationMs) * 100}%`;
+        if (left <= 0) {
+          onTimeout();
+          return;
+        }
+        rafId = requestAnimationFrame(tick);
+      }
+      rafId = requestAnimationFrame(tick);
+    }
+
+    if (type === 0) {
+      // 1) 3초 22연타 지옥
+      const targetTaps = 22;
+      let taps = 0;
+      missionBadge.textContent = '🔥 극악 미션 1 · 광속 연타';
+      missionTitle.textContent = '손님 계산 폭주!!';
+      missionSub.textContent = `3.0초 안에 ${targetTaps}번 연타해서 다 처리하세요!`;
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'mission-tap-btn';
+      btn.textContent = `🔥 처리하기! (0 / ${targetTaps})`;
+      btn.addEventListener('click', () => {
+        if (ended) return;
+        taps++;
+        btn.textContent = `🔥 처리하기! (${taps} / ${targetTaps})`;
+        if (taps >= targetTaps) {
+          finishExtremeMission(true, 120, 40, 25, 45,
+            '미친 손놀림으로 계산 폭주 돌파!! +120코인 & 알바 25초 단축 ⚡',
+            '');
+        }
+      });
+      missionBody.appendChild(btn);
+      startTimer(3000, () => {
+        finishExtremeMission(false, 0, 0, 0, 45, '',
+          `계산 밀려서 손님 다 나감... (${taps}/${targetTaps}) 벌금 -45코인 😭`);
+      });
+    } else if (type === 1) {
+      // 2) 8% 바늘구멍 타이밍 스나이핑
+      missionBadge.textContent = '🎯 극악 미션 2 · 정밀 스나이핑';
+      missionTitle.textContent = '초고속 바코드 각 맞추기!';
+      missionSub.textContent = '단 한 번의 기회! 초록 칸에 붉은 바늘을 정확히 멈추세요.';
+      const zoneLeft = 18 + Math.random() * 58;
+      const zoneWidth = 8;
+      const track = document.createElement('div');
+      track.className = 'timing-track';
+      track.innerHTML = `<div class="timing-zone" style="left:${zoneLeft}%;width:${zoneWidth}%;"></div><div class="timing-needle" id="mNeedle" style="left:0%;"></div>`;
+      const needle = track.querySelector('#mNeedle');
+      const stopBtn = document.createElement('button');
+      stopBtn.type = 'button';
+      stopBtn.className = 'mission-tap-btn';
+      stopBtn.style.background = '#16a34a';
+      stopBtn.textContent = '🎯 지금 멈추기!';
+
+      let pos = 0;
+      let dir = 1;
+      let lastT = performance.now();
+      let animNeedleId = null;
+
+      function moveNeedle(now) {
+        if (ended) return;
+        const dt = (now - lastT) / 1000;
+        lastT = now;
+        pos += dir * 215 * dt;
+        if (pos >= 100) { pos = 100; dir = -1; }
+        if (pos <= 0) { pos = 0; dir = 1; }
+        needle.style.left = `${pos}%`;
+        animNeedleId = requestAnimationFrame(moveNeedle);
+      }
+      animNeedleId = requestAnimationFrame(moveNeedle);
+
+      missionCleanup = () => {
+        ended = true;
+        if (rafId) cancelAnimationFrame(rafId);
+        if (animNeedleId) cancelAnimationFrame(animNeedleId);
+      };
+
+      stopBtn.addEventListener('click', () => {
+        if (ended) return;
+        const hit = pos >= zoneLeft && pos <= zoneLeft + zoneWidth;
+        if (hit) {
+          finishExtremeMission(true, 150, 50, 30, 50,
+            '칼각 완벽 적중!! 사장님 극찬 +150코인 & 알바 30초 단축 🎯',
+            '');
+        } else {
+          finishExtremeMission(false, 0, 0, 0, 50, '',
+            '어림도 없지 삐끗!! 물건 파손 변상 -50코인 💥');
+        }
+      });
+
+      missionBody.appendChild(track);
+      missionBody.appendChild(stopBtn);
+      startTimer(4000, () => {
+        finishExtremeMission(false, 0, 0, 0, 50, '',
+          '타이밍 놓쳐서 시간 초과! 벌금 -50코인 ⏰');
+      });
+    } else if (type === 2) {
+      // 3) 4.5초 알바 암산 타임어택
+      missionBadge.textContent = '🧠 극악 미션 3 · 암산 지옥';
+      missionTitle.textContent = '거스름돈 얼마예요?!';
+      const paidOptions = [10000, 15000, 20000, 50000];
+      const paid = paidOptions[Math.floor(Math.random() * paidOptions.length)];
+      const a = (Math.floor(Math.random() * 19) + 12) * 150;
+      const b = (Math.floor(Math.random() * 14) + 8) * 200;
+      const sum = a + b;
+      const ans = paid - sum;
+      missionSub.textContent = `${paid.toLocaleString()}원 내고 ${a.toLocaleString()}원 + ${b.toLocaleString()}원 어치 사면 거스름돈은?`;
+
+      const offsets = [-300, -150, 150, 300, 600, -600];
+      const wrongSet = new Set();
+      while (wrongSet.size < 3) {
+        const w = ans + offsets[Math.floor(Math.random() * offsets.length)];
+        if (w !== ans) wrongSet.add(w);
+      }
+      const choices = [ans, ...Array.from(wrongSet)].sort(() => Math.random() - 0.5);
+      const grid = document.createElement('div');
+      grid.className = 'quiz-grid';
+      choices.forEach(val => {
+        const opt = document.createElement('button');
+        opt.type = 'button';
+        opt.className = 'quiz-opt';
+        opt.textContent = `${val.toLocaleString()}원`;
+        opt.addEventListener('click', () => {
+          if (ended) return;
+          if (val === ans) {
+            finishExtremeMission(true, 130, 45, 25, 45,
+              '인간 계산기 등극!! +130코인 & 알바 25초 단축 🧠',
+              '');
+          } else {
+            finishExtremeMission(false, 0, 0, 0, 45, '',
+              `계산 틀려서 시재 빵꾸남;; 정답은 ${ans.toLocaleString()}원! (-45코인) 💸`);
+          }
+        });
+        grid.appendChild(opt);
+      });
+      missionBody.appendChild(grid);
+      startTimer(4500, () => {
+        finishExtremeMission(false, 0, 0, 0, 45, '',
+          '계산하다가 손님 빡쳐서 가버림... (-45코인) ⏰');
+      });
+    } else {
+      // 4) 3.8초 진상 피하고 주문만 터치!
+      const needHits = 5;
+      let hits = 0;
+      missionBadge.textContent = '💣 극악 미션 4 · 순발력 테스트';
+      missionTitle.textContent = `'✅ 주문'만 ${needHits}번 누르세요!`;
+      missionSub.textContent = '🚨 진상/클레임을 누르면 즉시 실패 & 벌금 -55코인!';
+
+      const status = document.createElement('div');
+      status.style.fontSize = '14px';
+      status.style.fontWeight = '800';
+      status.style.textAlign = 'center';
+      status.textContent = `성공 횟수: 0 / ${needHits}`;
+
+      const grid = document.createElement('div');
+      grid.className = 'reflex-grid';
+      const traps = ['🚨 진상', '💣 클레임', '😡 환불', '🔥 불만'];
+
+      function renderGrid() {
+        grid.innerHTML = '';
+        const slots = Array(6).fill('trap');
+        const good1 = Math.floor(Math.random() * 6);
+        let good2 = Math.floor(Math.random() * 6);
+        while (good2 === good1) good2 = Math.floor(Math.random() * 6);
+        slots[good1] = 'good';
+        slots[good2] = 'good';
+
+        slots.forEach(kind => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = `reflex-btn ${kind}`;
+          if (kind === 'good') {
+            b.textContent = '✅ 주문';
+            b.addEventListener('click', () => {
+              if (ended) return;
+              hits++;
+              status.textContent = `성공 횟수: ${hits} / ${needHits}`;
+              if (hits >= needHits) {
+                finishExtremeMission(true, 140, 45, 25, 55,
+                  '진상 완벽 회피하고 주문 올킬!! +140코인 & 알바 25초 단축 ⚡',
+                  '');
+              } else {
+                renderGrid();
+              }
+            });
+          } else {
+            b.textContent = traps[Math.floor(Math.random() * traps.length)];
+            b.addEventListener('click', () => {
+              if (ended) return;
+              finishExtremeMission(false, 0, 0, 0, 55, '',
+                '으악 진상 손님 잘못 건드렸다!! 합의금 -55코인 🚨');
+            });
+          }
+          grid.appendChild(b);
+        });
+      }
+      renderGrid();
+      missionBody.appendChild(status);
+      missionBody.appendChild(grid);
+      startTimer(3800, () => {
+        finishExtremeMission(false, 0, 0, 0, 55, '',
+          '주문 처리 시간 초과!! 벌금 -55코인 ⏰');
+      });
+    }
+  }
+
+  missionBanner.addEventListener('click', () => {
+    if (!reviveIfCollapsed()) startExtremeMission();
+  });
 
   btnFeed.addEventListener('click', () => { if (!reviveIfCollapsed()) openSheet('feed'); });
   btnPlay.addEventListener('click', () => { if (!reviveIfCollapsed()) openSheet('play'); });
