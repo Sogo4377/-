@@ -900,7 +900,7 @@
     55% { transform: translateX(34px) rotate(12deg) translateY(-14px); }
     100% { transform: translateX(0) rotate(0deg); }
   }
-  .char-sprite.anim-shake {
+  .char-sprite.anim-shake, .char-2d-img.anim-shake {
     animation: charShake 0.55s ease-in-out;
   }
   @keyframes charShake {
@@ -909,6 +909,226 @@
     40% { transform: translateX(10px) rotate(8deg); }
     60% { transform: translateX(-8px) rotate(-5deg); }
     80% { transform: translateX(8px) rotate(5deg); }
+  }
+
+  .char-sprite.anim-hit, .char-2d-img.anim-hit {
+    animation: charHit 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  @keyframes charHit {
+    0% { transform: translateX(0) scale(1); }
+    25% { transform: translateX(-18px) rotate(-14deg) scale(0.92, 1.06); filter: brightness(1.25) saturate(1.4); }
+    60% { transform: translateX(10px) rotate(6deg) scale(1.04, 0.96); }
+    100% { transform: translateX(0) rotate(0) scale(1); }
+  }
+  .char-arena.hit-flash {
+    background: rgba(239, 68, 68, 0.14);
+    border-radius: 22px;
+    transition: background 0.1s ease;
+  }
+
+  .stage-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 8px;
+    width: 100%;
+  }
+  .stage-act-btn {
+    flex: 1;
+    max-width: 148px;
+    border: 1px solid var(--card-border);
+    background: var(--pill-bg);
+    color: var(--text);
+    border-radius: 14px;
+    padding: 9px 12px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    transition: transform 0.12s ease, background 0.15s ease;
+  }
+  .stage-act-btn:active {
+    transform: scale(0.95);
+  }
+  .stage-act-btn.hit {
+    color: #dc2626;
+    border-color: rgba(220, 38, 38, 0.25);
+  }
+  .stage-act-btn.yacha {
+    color: #007aff;
+    border-color: rgba(0, 122, 255, 0.28);
+  }
+
+  .yacha-arena {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .yacha-ring {
+    position: relative;
+    height: 126px;
+    border-radius: 16px;
+    background: var(--pill-bg);
+    border: 1px solid var(--card-border);
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 12px 22px 16px;
+  }
+  .yacha-ring.shake {
+    animation: yachaRingShake 0.22s ease-in-out;
+  }
+  @keyframes yachaRingShake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-5px) rotate(-0.8deg); }
+    75% { transform: translateX(5px) rotate(0.8deg); }
+  }
+  .yacha-viz {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    bottom: 4px;
+    height: 22px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 4px;
+    opacity: 0.35;
+    pointer-events: none;
+  }
+  .yacha-viz-bar {
+    width: 6px;
+    height: 6px;
+    border-radius: 3px;
+    background: #007aff;
+    transition: height 0.12s ease, background 0.12s ease;
+  }
+  .yacha-fighter {
+    position: relative;
+    width: 68px;
+    height: 78px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), filter 0.12s ease;
+    z-index: 2;
+  }
+  .yacha-fighter img, .yacha-fighter svg {
+    width: 62px;
+    height: 62px;
+    object-fit: contain;
+    image-rendering: pixelated;
+  }
+  .yacha-fighter.me.attack { transform: translateX(48px) scale(1.08) rotate(8deg); }
+  .yacha-fighter.foe.attack { transform: translateX(-48px) scale(1.08) rotate(-8deg); }
+  .yacha-fighter.me.hurt { transform: translateX(-16px) rotate(-14deg); filter: brightness(1.4) saturate(1.6); }
+  .yacha-fighter.foe.hurt { transform: translateX(16px) rotate(14deg); filter: brightness(1.4) saturate(1.6); }
+  .yacha-fighter.guard { transform: scale(0.94); filter: drop-shadow(0 0 8px rgba(22, 163, 74, 0.75)); }
+  .yacha-fx {
+    position: absolute;
+    left: 50%;
+    top: 44%;
+    transform: translate(-50%, -50%);
+    font-size: 20px;
+    font-weight: 900;
+    pointer-events: none;
+    z-index: 4;
+    animation: yachaFxPop 0.55s ease-out forwards;
+  }
+  @keyframes yachaFxPop {
+    0% { opacity: 1; transform: translate(-50%, -50%) scale(0.7); }
+    40% { opacity: 1; transform: translate(-50%, -82%) scale(1.18); }
+    100% { opacity: 0; transform: translate(-50%, -115%) scale(0.95); }
+  }
+  .yacha-bars {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .yacha-bar-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .yacha-bar-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    font-weight: 800;
+  }
+  .yacha-track {
+    height: 10px;
+    border-radius: 999px;
+    background: var(--pill-bg);
+    overflow: hidden;
+  }
+  .yacha-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 0.16s ease;
+  }
+  .yacha-fill.me { background: #007aff; }
+  .yacha-fill.foe { background: #ef4444; }
+  .yacha-log {
+    background: var(--pill-bg);
+    border-radius: 14px;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 800;
+    text-align: center;
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .yacha-log.warn {
+    background: rgba(245, 158, 11, 0.18);
+    color: #d97706;
+  }
+  .yacha-log.good {
+    background: rgba(22, 163, 74, 0.16);
+    color: #16a34a;
+  }
+  .yacha-log.bad {
+    background: rgba(239, 68, 68, 0.16);
+    color: #dc2626;
+  }
+  .yacha-btns {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  .yacha-btn {
+    border: none;
+    border-radius: 14px;
+    padding: 12px 6px;
+    font-size: 13px;
+    font-weight: 800;
+    color: #fff;
+    cursor: pointer;
+    transition: transform 0.1s ease, opacity 0.15s ease;
+  }
+  .yacha-btn:active { transform: scale(0.94); }
+  .yacha-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .yacha-btn.punch { background: #007aff; }
+  .yacha-btn.kick { background: #ef4444; }
+  .yacha-btn.guard { background: #16a34a; }
+  .yacha-flee {
+    width: 100%;
+    margin-top: 2px;
+    border: 1px solid var(--card-border);
+    background: transparent;
+    color: var(--subtext);
+    border-radius: 12px;
+    padding: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
   }
 
   .danger-btn {
@@ -1699,6 +1919,10 @@
       </div>
       <div class="drag-hint">🔄 3D 드래그 · 터치 쓰다듬기</div>
     </div>
+    <div class="stage-actions">
+      <button type="button" class="stage-act-btn hit" id="btnHit">👊 때리기</button>
+      <button type="button" class="stage-act-btn yacha" id="btnYacha">🥊 야차 뜨기</button>
+    </div>
   </main>
 
   <!-- Status Gauges -->
@@ -1779,6 +2003,18 @@
 </div>
 
 <!-- Extreme Part-Time Mission Overlay -->
+<div class="intro-overlay hidden" id="yachaOverlay">
+  <div class="mission-card">
+    <div class="mission-head">
+      <span class="mission-badge" style="background:rgba(239,68,68,0.14);color:#ef4444;">🥊 야차 · VS 정상수 AI</span>
+      <span class="mission-timer-txt" id="yachaRewardTxt">승 +200 / 패 -90</span>
+    </div>
+    <div class="mission-title">정태연 VS 정상수 AI</div>
+    <div class="mission-sub" id="yachaSub">자동 공방 배틀 진행 중! 끝까지 관전해 봐 🥊</div>
+    <div class="yacha-arena" id="yachaArena"></div>
+  </div>
+</div>
+
 <div class="intro-overlay hidden" id="missionOverlay">
   <div class="mission-card">
     <div class="mission-head">
@@ -2007,6 +2243,10 @@
   const dragHint = document.getElementById('dragHint');
   const btnSettings = document.getElementById('btnSettings');
   const metaThemeColor = document.getElementById('metaThemeColor');
+  const btnHit = document.getElementById('btnHit');
+  const btnYacha = document.getElementById('btnYacha');
+  const yachaOverlay = document.getElementById('yachaOverlay');
+  const yachaArena = document.getElementById('yachaArena');
   const missionBanner = document.getElementById('missionBanner');
   const missionBannerTimer = document.getElementById('missionBannerTimer');
   const missionOverlay = document.getElementById('missionOverlay');
@@ -2160,7 +2400,7 @@
   function playCharAnim(cls, propType = '', durationMs = 1100) {
     if (state.sleeping) return;
     const target = state.viewMode === '2d' ? char2d : charSprite;
-    target.classList.remove('anim-jump', 'anim-eat', 'anim-drink', 'anim-study', 'anim-play', 'anim-happy', 'anim-run', 'anim-shake');
+    target.classList.remove('anim-jump', 'anim-eat', 'anim-drink', 'anim-study', 'anim-play', 'anim-happy', 'anim-run', 'anim-shake', 'anim-hit');
     void target.offsetWidth;
     if (charAnimTimer) clearTimeout(charAnimTimer);
     if (propType && state.viewMode !== '2d') {
@@ -3410,6 +3650,277 @@
   btnPlay.addEventListener('click', () => { if (!reviveIfCollapsed()) openSheet('play'); });
   btnStudy.addEventListener('click', () => { if (!reviveIfCollapsed()) openSheet('study'); });
   btnSettings.addEventListener('click', () => { if (!reviveIfCollapsed()) openSheet('settings'); });
+
+  // Hit & Yacha
+  let hitCombo = 0;
+  let hitComboTimer = null;
+  function handleHit() {
+    if (reviveIfCollapsed() || isDead) return;
+    if (state.jobId) {
+      setSpeech('알바 중이라 멀리 있어서 못 때려! 💼');
+      return;
+    }
+    wakeUpIfSleeping();
+    hitCombo += 1;
+    if (hitComboTimer) clearTimeout(hitComboTimer);
+    hitComboTimer = setTimeout(() => { hitCombo = 0; }, 2500);
+
+    state.energy = clamp(state.energy - 2, 0, 100);
+    state.fun = clamp(state.fun + 4, 0, 100);
+    state.actions += 1;
+
+    charArena.classList.add('hit-flash');
+    setTimeout(() => charArena.classList.remove('hit-flash'), 160);
+    playCharAnim('anim-hit', '', 340);
+
+    const ox = Math.floor((Math.random() - 0.5) * 44);
+    const oy = Math.floor((Math.random() - 0.5) * 24) - 8;
+    spawnParticle(hitCombo >= 2 ? `💖 ${hitCombo}콤보!` : '💥 앙!', '#ff2d55', ox, oy);
+
+    if (hitCombo >= 6 && Math.random() < 0.35) {
+      const fine = 20;
+      state.coins -= fine;
+      hitCombo = 0;
+      playCharAnim('anim-happy');
+      spawnParticle(`💘 -${fine}`, '#ff2d55', 0, -24);
+      setSpeech(`${pName()}앙 기분좋앙~ 너무 좋아서 팁으로 ${fine}코인 뺏어갈게 💖`);
+    } else if (state.energy <= 5) {
+      setSpeech(`${pName()}힘이 다 빠져도... 앙 기분좋앙... 더 해줘 😵💖`);
+    } else {
+      const hitLines = [
+        `${pName()}앙 기분좋앙~ 더 세게 때려줘 💖`,
+        `${pName()}으응... 앙 기분좋앙!! 멈추지 마 😍`,
+        `${pName()}맞을수록 짜릿해... 앙 기분좋앙 💘`,
+        `${pName()}허억... 이 타격감 미쳤다 앙 기분좋앙~ 💕`,
+        `${pName()}앙 기분좋앙 ㅋㅋ 한 대만 더 쳐줘 🔥`
+      ];
+      setSpeech(hitLines[Math.floor(Math.random() * hitLines.length)]);
+    }
+    saveState(['energy', 'fun', 'coins', 'actions', 'sleeping']);
+    render();
+  }
+
+  let yachaActive = false;
+  function startYacha() {
+    if (reviveIfCollapsed() || isDead || yachaActive) return;
+    if (state.jobId) {
+      setSpeech('알바 중이라 야차 못 떠! 끝나고 붙자 💼');
+      return;
+    }
+    wakeUpIfSleeping();
+    closeSheet();
+    yachaActive = true;
+
+    let myHp = 100;
+    let foeHp = 100;
+    let ended = false;
+    let turnTimer = null;
+    let vizTimer = null;
+    let turnCount = 0;
+
+    yachaArena.innerHTML = `
+      <div class="yacha-bars">
+        <div class="yacha-bar-row">
+          <div class="yacha-bar-head"><span>😤 정태연</span><span id="yMyHpTxt">100 / 100</span></div>
+          <div class="yacha-track"><div class="yacha-fill me" id="yMyHpBar" style="width:100%"></div></div>
+        </div>
+        <div class="yacha-bar-row">
+          <div class="yacha-bar-head"><span>🕶️ 정상수 AI</span><span id="yFoeHpTxt">100 / 100</span></div>
+          <div class="yacha-track"><div class="yacha-fill foe" id="yFoeHpBar" style="width:100%"></div></div>
+        </div>
+      </div>
+      <div class="yacha-ring" id="yRing">
+        <div class="yacha-fighter me" id="yMeFighter">
+          <img src="character.png" alt="정태연">
+        </div>
+        <div class="yacha-fighter foe" id="yFoeFighter">
+          <img src="sangsu.png" alt="정상수 AI">
+        </div>
+        <div class="yacha-viz" id="yViz"></div>
+      </div>
+      <div class="yacha-log" id="yLog">🥊 공 울렸다! 정태연 vs 정상수 AI 자동 야차 시작!</div>
+      <button type="button" class="yacha-flee" id="yFlee">🏳️ 기권하고 나가기 (-20코인)</button>
+    `;
+
+    const yMyHpTxt = document.getElementById('yMyHpTxt');
+    const yMyHpBar = document.getElementById('yMyHpBar');
+    const yFoeHpTxt = document.getElementById('yFoeHpTxt');
+    const yFoeHpBar = document.getElementById('yFoeHpBar');
+    const yRing = document.getElementById('yRing');
+    const yMeFighter = document.getElementById('yMeFighter');
+    const yFoeFighter = document.getElementById('yFoeFighter');
+    const yViz = document.getElementById('yViz');
+    const yLog = document.getElementById('yLog');
+    const yFlee = document.getElementById('yFlee');
+
+    const vizBars = [];
+    for (let i = 0; i < 18; i++) {
+      const bar = document.createElement('div');
+      bar.className = 'yacha-viz-bar';
+      yViz.appendChild(bar);
+      vizBars.push(bar);
+    }
+
+    function pulseViz(intense = false, color = '#007aff') {
+      vizBars.forEach((b, idx) => {
+        const centerBoost = 1 - Math.abs(idx - 8.5) / 10;
+        const h = intense ? (10 + Math.random() * 14) * centerBoost + 4 : 4 + Math.random() * 8 * centerBoost;
+        b.style.height = `${Math.round(h)}px`;
+        b.style.background = color;
+      });
+    }
+    vizTimer = setInterval(() => pulseViz(false, '#007aff'), 140);
+
+    function showRingFx(text, color = '#ef4444', offsetX = 0) {
+      const fx = document.createElement('div');
+      fx.className = 'yacha-fx';
+      fx.textContent = text;
+      fx.style.color = color;
+      fx.style.left = `calc(50% + ${offsetX}px)`;
+      yRing.appendChild(fx);
+      setTimeout(() => fx.remove(), 580);
+    }
+
+    function shakeRing() {
+      yRing.classList.remove('shake');
+      void yRing.offsetWidth;
+      yRing.classList.add('shake');
+    }
+
+    function syncBars() {
+      myHp = Math.max(0, myHp);
+      foeHp = Math.max(0, foeHp);
+      yMyHpTxt.textContent = `${myHp} / 100`;
+      yMyHpBar.style.width = `${myHp}%`;
+      yFoeHpTxt.textContent = `${foeHp} / 100`;
+      yFoeHpBar.style.width = `${foeHp}%`;
+    }
+
+    function setLog(msg, cls = '') {
+      yLog.className = 'yacha-log' + (cls ? ' ' + cls : '');
+      yLog.textContent = msg;
+    }
+
+    function finishYacha(result) {
+      if (ended) return;
+      ended = true;
+      if (turnTimer) clearTimeout(turnTimer);
+      if (vizTimer) clearInterval(vizTimer);
+      yFlee.disabled = true;
+
+      setTimeout(() => {
+        yachaOverlay.classList.add('hidden');
+        yachaActive = false;
+        state.actions += 1;
+        if (result === 'win') {
+          state.coins += 200;
+          state.energy = clamp(state.energy - 15, 0, 100);
+          addXP(40);
+          playCharAnim('anim-happy');
+          spawnParticle('🏆 정상수 AI 격파! +200', '#16a34a', 0, -14);
+          setSpeech(`${pName()}정상수 AI 꺾었다!! 오늘 이 구역 1짱은 나야 🏆 (+200코인)`);
+        } else if (result === 'lose') {
+          state.coins -= 90;
+          state.fun = clamp(state.fun - 10, 0, 100);
+          state.energy = clamp(state.energy - 15, 0, 100);
+          playCharAnim('anim-shake');
+          spawnParticle('😵 패배 -90코인', '#ef4444', 0, -14);
+          setSpeech(`${pName()}크윽... 정상수 AI 펀치 개세네;; 치료비 -90코인 😵`);
+        } else {
+          state.coins -= 20;
+          playCharAnim('anim-run');
+          spawnParticle('🏳️ 기권 -20', '#f59e0b', 0, -14);
+          setSpeech(`${pName()}정상수 AI 포스에 눌려서 기권했다... 합의금 -20코인 🏃‍♂️`);
+        }
+        saveState(['lv', 'xp', 'coins', 'fun', 'energy', 'actions', 'sleeping']);
+        render();
+      }, result === 'flee' ? 120 : 850);
+    }
+
+    function runAutoTurn() {
+      if (ended) return;
+      turnCount += 1;
+      yMeFighter.classList.remove('attack', 'hurt', 'guard');
+      yFoeFighter.classList.remove('attack', 'hurt', 'guard');
+
+      const meActs = turnCount % 2 === 1 ? Math.random() < 0.78 : Math.random() < 0.35;
+      if (meActs) {
+        const foeGuarded = Math.random() < 0.22;
+        const crit = Math.random() < 0.25;
+        let dmg = crit ? 22 + Math.floor(Math.random() * 6) : 12 + Math.floor(Math.random() * 6);
+        if (foeGuarded) dmg = Math.max(5, Math.floor(dmg / 2));
+
+        yMeFighter.classList.add('attack');
+        yFoeFighter.classList.add(foeGuarded ? 'guard' : 'hurt');
+        pulseViz(true, foeGuarded ? '#16a34a' : '#007aff');
+        shakeRing();
+        foeHp -= dmg;
+        syncBars();
+
+        if (foeGuarded) {
+          showRingFx(`🛡️ -${dmg}`, '#16a34a', 46);
+          setLog(`정태연의 펀치를 정상수 AI가 가드! (-${dmg} HP)`);
+        } else if (crit) {
+          showRingFx(`💥 크리 -${dmg}!`, '#007aff', 46);
+          setLog(`🦵 정태연의 돌려차기 작렬!! 정상수 AI -${dmg} HP!`, 'good');
+        } else {
+          showRingFx(`👊 -${dmg}`, '#007aff', 46);
+          setLog(`👊 정태연 스트레이트 적중! 정상수 AI -${dmg} HP!`, 'good');
+        }
+      } else {
+        const meGuarded = Math.random() < 0.28;
+        const crit = Math.random() < 0.22;
+        let dmg = crit ? 21 + Math.floor(Math.random() * 6) : 12 + Math.floor(Math.random() * 6);
+
+        yFoeFighter.classList.add('attack');
+        if (meGuarded) {
+          const counter = 9;
+          yMeFighter.classList.add('guard');
+          yFoeFighter.classList.add('hurt');
+          foeHp -= counter;
+          pulseViz(true, '#16a34a');
+          showRingFx(`🛡️ 카운터 -${counter}!`, '#16a34a', 0);
+          setLog(`🛡️ 정태연 완벽 가드 후 카운터!! 정상수 AI -${counter} HP!`, 'good');
+        } else {
+          yMeFighter.classList.add('hurt');
+          myHp -= dmg;
+          pulseViz(true, '#ef4444');
+          shakeRing();
+          showRingFx(crit ? `💥 강펀치 -${dmg}` : `💢 -${dmg}`, '#ef4444', -46);
+          const foeLines = [
+            `💥 정상수 AI: "아~ 내가 누군지 아나?!" 정태연 -${dmg} HP!`,
+            `💥 정상수 AI: "여보세요 거기 누구 없소~" 로우킥 -${dmg} HP!`,
+            `💥 정상수 AI 훅 적중! 정태연 -${dmg} HP!`
+          ];
+          setLog(foeLines[Math.floor(Math.random() * foeLines.length)], 'bad');
+        }
+        syncBars();
+      }
+
+      setTimeout(() => {
+        yMeFighter.classList.remove('attack', 'hurt', 'guard');
+        yFoeFighter.classList.remove('attack', 'hurt', 'guard');
+      }, 260);
+
+      if (foeHp <= 0) {
+        setLog('🏆 정태연 KO 승!! 정상수 AI가 무릎을 꿇었다!!', 'good');
+        finishYacha('win');
+      } else if (myHp <= 0) {
+        setLog('😵 정태연 KO 패배... 정상수 AI가 너무 셌다!', 'bad');
+        finishYacha('lose');
+      } else {
+        turnTimer = setTimeout(runAutoTurn, 620 + Math.floor(Math.random() * 260));
+      }
+    }
+
+    yFlee.addEventListener('click', () => finishYacha('flee'));
+
+    yachaOverlay.classList.remove('hidden');
+    turnTimer = setTimeout(runAutoTurn, 520);
+  }
+
+  btnHit.addEventListener('click', handleHit);
+  btnYacha.addEventListener('click', startYacha);
   btnWork.addEventListener('click', () => {
     if (reviveIfCollapsed()) return;
     if (state.jobId) {
