@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="정태연 키우기">
-<meta name="theme-color" content="#f0f2f5">
+<meta name="theme-color" id="metaThemeColor" content="#f0f2f5">
 <style>
   :root {
     --spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -38,7 +38,35 @@
 
     --track-bg: rgba(15, 23, 42, 0.11);
     --sheet-overlay: rgba(15, 23, 42, 0.34);
+    --overlay-bg: rgba(240, 242, 245, 0.94);
     --card-item-bg: #f8fafc;
+    --toggle-bg: rgba(15, 23, 42, 0.08);
+    --toggle-active-bg: #ffffff;
+    --input-bg: #f8fafc;
+    --input-focus-bg: #ffffff;
+    --sleeping-bg: rgba(15, 23, 42, 0.36);
+  }
+
+  html[data-theme="dark"] {
+    --bg-base: #0b0f19;
+    --glass-bg: #151b28;
+    --glass-bg-strong: #1a2234;
+    --glass-border: rgba(255, 255, 255, 0.09);
+    --glass-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), 0 1px 2px rgba(0, 0, 0, 0.25);
+
+    --text-primary: #f1f5f9;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --track-bg: rgba(255, 255, 255, 0.12);
+    --sheet-overlay: rgba(2, 6, 23, 0.68);
+    --overlay-bg: rgba(11, 15, 25, 0.94);
+    --card-item-bg: #1e293b;
+    --toggle-bg: rgba(255, 255, 255, 0.08);
+    --toggle-active-bg: #273449;
+    --input-bg: #1e293b;
+    --input-focus-bg: #273449;
+    --sleeping-bg: rgba(2, 6, 23, 0.65);
   }
 
   * {
@@ -250,7 +278,7 @@
   .toggle-group {
     display: flex;
     flex-shrink: 0;
-    background: rgba(15, 23, 42, 0.08);
+    background: var(--toggle-bg);
     padding: 3px;
     border-radius: 14px;
     gap: 2px;
@@ -269,10 +297,10 @@
     transition: all 0.2s ease;
   }
   .toggle-opt.active {
-    background: #ffffff;
+    background: var(--toggle-active-bg);
     color: #007aff;
     font-weight: 700;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
   }
 
   .coin-pill {
@@ -336,7 +364,7 @@
   }
 
   .stage.sleeping {
-    background: rgba(15, 23, 42, 0.36);
+    background: var(--sleeping-bg);
   }
 
   .mood-row {
@@ -387,6 +415,20 @@
   }
   .speech.pop {
     animation: speechPop 0.42s var(--bounce);
+  }
+  .speech.talking {
+    animation: speechWhisper 0.16s ease-in-out infinite alternate;
+  }
+  @keyframes speechWhisper {
+    from { transform: scale(1) translateY(0); }
+    to { transform: scale(1.025) translateY(-2px); }
+  }
+  .char-sprite.anim-whisper, .char-2d-img.anim-whisper {
+    animation: whisperBob 0.18s ease-in-out infinite alternate !important;
+  }
+  @keyframes whisperBob {
+    from { transform: translateY(0); }
+    to { transform: translateY(-3px); }
   }
   @keyframes speechPop {
     0% { transform: scale(0.86) translateY(6px); opacity: 0.4; }
@@ -1148,7 +1190,7 @@
     position: fixed;
     inset: 0;
     z-index: 120;
-    background: rgba(240, 242, 245, 0.94);
+    background: var(--overlay-bg);
     backdrop-filter: blur(18px);
     -webkit-backdrop-filter: blur(18px);
     display: flex;
@@ -1165,10 +1207,10 @@
   .intro-card {
     width: 100%;
     max-width: 400px;
-    background: #ffffff;
-    border: 1px solid rgba(15, 23, 42, 0.09);
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
     border-radius: 28px;
-    box-shadow: 0 20px 50px rgba(15, 23, 42, 0.12);
+    box-shadow: var(--glass-shadow);
     padding: 24px 20px 20px;
     display: flex;
     flex-direction: column;
@@ -1191,8 +1233,8 @@
     height: 78px;
     border-radius: 22px;
     object-fit: contain;
-    background: #f8fafc;
-    border: 1px solid rgba(15, 23, 42, 0.07);
+    background: var(--card-item-bg);
+    border: 1px solid var(--glass-border);
     padding: 6px;
     animation: introFloat 2.8s ease-in-out infinite;
   }
@@ -1231,8 +1273,8 @@
   }
   .intro-input {
     width: 100%;
-    border: 1px solid rgba(15, 23, 42, 0.12);
-    background: #f8fafc;
+    border: 1px solid var(--glass-border);
+    background: var(--input-bg);
     border-radius: 14px;
     padding: 11px 13px;
     font-size: 14px;
@@ -1245,7 +1287,7 @@
   }
   .intro-input:focus {
     border-color: var(--accent-blue);
-    background: #ffffff;
+    background: var(--input-focus-bg);
   }
   .motto-presets {
     display: flex;
@@ -1253,8 +1295,8 @@
     gap: 6px;
   }
   .motto-chip {
-    border: 1px solid rgba(15, 23, 42, 0.1);
-    background: #f8fafc;
+    border: 1px solid var(--glass-border);
+    background: var(--card-item-bg);
     color: var(--text-secondary);
     font-size: 11.5px;
     font-weight: 600;
@@ -1287,8 +1329,8 @@
   }
   .settings-action-btn {
     width: 100%;
-    border: 1px solid rgba(15, 23, 42, 0.1);
-    background: #f8fafc;
+    border: 1px solid var(--glass-border);
+    background: var(--card-item-bg);
     color: var(--text-primary);
     border-radius: 12px;
     padding: 10px 12px;
@@ -1555,10 +1597,21 @@
   </div>
 </div>
 
+<!-- Audio Elements -->
+<audio id="bgmAudio" loop src="bgm.mp3" preload="auto"></audio>
+<audio id="babble1" src="babble1.mp3" preload="auto"></audio>
+<audio id="babble2" src="babble2.mp3" preload="auto"></audio>
+<audio id="babble3" src="babble3.mp3" preload="auto"></audio>
+<audio id="babble4" src="babble4.mp3" preload="auto"></audio>
+
 <script>
 (() => {
   const KEYS = {
     viewMode: 'rt_view_mode',
+    theme: 'rt_theme',
+    bgm: 'rt_bgm',
+    sfx: 'rt_sfx',
+    typeEffect: 'rt_type_effect',
     playerName: 'rt_player_name',
     introDone: 'rt_intro_done',
     lv: 'rt_lv',
@@ -1594,6 +1647,10 @@
 
   const state = {
     viewMode: readStr(KEYS.viewMode, '3d'),
+    theme: readStr(KEYS.theme, 'light'),
+    bgm: readBool(KEYS.bgm, true),
+    sfx: readBool(KEYS.sfx, true),
+    typeEffect: readBool(KEYS.typeEffect, true),
     playerName: readStr(KEYS.playerName, ''),
     introDone: readBool(KEYS.introDone, false),
     lv: readNum(KEYS.lv, 1),
@@ -1643,6 +1700,10 @@
       jobEnd: KEYS.jobEnd,
       lastTick: KEYS.lastTick,
       viewMode: KEYS.viewMode,
+      theme: KEYS.theme,
+      bgm: KEYS.bgm,
+      sfx: KEYS.sfx,
+      typeEffect: KEYS.typeEffect,
       playerName: KEYS.playerName,
       introDone: KEYS.introDone
     };
@@ -1721,6 +1782,49 @@
   const char2d = document.getElementById('char2d');
   const dragHint = document.getElementById('dragHint');
   const btnSettings = document.getElementById('btnSettings');
+  const metaThemeColor = document.getElementById('metaThemeColor');
+  const bgmAudio = document.getElementById('bgmAudio');
+  const babbleAudios = [
+    document.getElementById('babble1'),
+    document.getElementById('babble2'),
+    document.getElementById('babble3'),
+    document.getElementById('babble4'),
+  ];
+  let lastBabbleIdx = -1;
+  function playBabble() {
+    let next = Math.floor(Math.random() * babbleAudios.length);
+    if (next === lastBabbleIdx) next = (next + 1) % babbleAudios.length;
+    lastBabbleIdx = next;
+    const a = babbleAudios[next];
+    if (!a) return;
+    try {
+      a.currentTime = 0;
+      a.play().catch(() => {});
+    } catch (e) {}
+  }
+
+  function updateBgm() {
+    if (state.bgm) {
+      bgmAudio.play().catch(() => {});
+    } else {
+      bgmAudio.pause();
+    }
+  }
+
+  ['pointerdown', 'click'].forEach(evt => {
+    document.addEventListener(evt, () => {
+      if (state.bgm && bgmAudio.paused) {
+        bgmAudio.play().catch(() => {});
+      }
+    }, { once: false, passive: true });
+  });
+
+  function applyTheme() {
+    const isDark = state.theme === 'dark';
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    if (metaThemeColor) metaThemeColor.setAttribute('content', isDark ? '#0b0f19' : '#f0f2f5');
+  }
+  applyTheme();
 
   const barHunger = document.getElementById('barHunger');
   const valHunger = document.getElementById('valHunger');
@@ -1774,11 +1878,44 @@
     }
   }
 
+  let speechTimer = null;
   function setSpeech(text) {
-    speech.textContent = text;
-    speech.classList.remove('pop');
+    if (speechTimer) {
+      clearInterval(speechTimer);
+      speechTimer = null;
+    }
+    const target = state.viewMode === '2d' ? char2d : charSprite;
+    speech.classList.remove('pop', 'talking');
+    target.classList.remove('anim-whisper');
     void speech.offsetWidth;
-    speech.classList.add('pop');
+
+    if (state.typeEffect === false) {
+      speech.textContent = text;
+      speech.classList.add('pop');
+      return;
+    }
+
+    speech.textContent = '';
+    speech.classList.add('pop', 'talking');
+    if (!state.sleeping) target.classList.add('anim-whisper');
+
+    const chars = Array.from(text);
+    let idx = 0;
+
+    speechTimer = setInterval(() => {
+      if (idx < chars.length) {
+        speech.textContent += chars[idx];
+        if (state.sfx !== false && chars[idx].trim() && (idx % 2 === 0)) {
+          playBabble();
+        }
+        idx++;
+      } else {
+        clearInterval(speechTimer);
+        speechTimer = null;
+        speech.classList.remove('talking');
+        target.classList.remove('anim-whisper');
+      }
+    }, 48);
   }
 
   let charAnimTimer = null;
@@ -2138,6 +2275,142 @@
       });
     } else if (mode === 'settings') {
       sheetTitle.textContent = '⚙️ 환경 설정';
+      const themeCard = document.createElement('div');
+      themeCard.className = 'settings-card';
+      themeCard.innerHTML = `
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">화면 테마</div>
+            <div class="settings-sub">라이트 또는 다크 모드 선택</div>
+          </div>
+          <div class="toggle-group">
+            <button class="toggle-opt ${state.theme !== 'dark' ? 'active' : ''}" id="toggleLight">라이트</button>
+            <button class="toggle-opt ${state.theme === 'dark' ? 'active' : ''}" id="toggleDark">다크</button>
+          </div>
+        </div>
+      `;
+      sheetGrid.appendChild(themeCard);
+      const btnL = themeCard.querySelector('#toggleLight');
+      const btnD = themeCard.querySelector('#toggleDark');
+      btnL.addEventListener('click', () => {
+        state.theme = 'light';
+        saveState(['theme']);
+        applyTheme();
+        btnL.classList.add('active');
+        btnD.classList.remove('active');
+        setSpeech('화이트 모드로 바꿨어! ☀️');
+      });
+      btnD.addEventListener('click', () => {
+        state.theme = 'dark';
+        saveState(['theme']);
+        applyTheme();
+        btnD.classList.add('active');
+        btnL.classList.remove('active');
+        setSpeech('다크 모드로 바꿨어! 🌙');
+      });
+
+      const audioCard = document.createElement('div');
+      audioCard.className = 'settings-card';
+      audioCard.innerHTML = `
+        <div class="settings-row">
+          <div>
+            <div class="settings-label">배경음악 (BGM)</div>
+            <div class="settings-sub">8비트 레트로 칩튠 BGM</div>
+          </div>
+          <div class="toggle-group">
+            <button class="toggle-opt ${state.bgm ? 'active' : ''}" id="toggleBgmOn">켜기</button>
+            <button class="toggle-opt ${!state.bgm ? 'active' : ''}" id="toggleBgmOff">끄기</button>
+          </div>
+        </div>
+        <div class="settings-row" style="margin-top:4px;">
+          <div>
+            <div class="settings-label">옹알옹알 효과음 (SFX)</div>
+            <div class="settings-sub">말할 때 귀여운 옹알옹알 소리</div>
+          </div>
+          <div class="toggle-group">
+            <button class="toggle-opt ${state.sfx !== false ? 'active' : ''}" id="toggleSfxOn">켜기</button>
+            <button class="toggle-opt ${state.sfx === false ? 'active' : ''}" id="toggleSfxOff">끄기</button>
+          </div>
+        </div>
+        <div class="settings-row" style="margin-top:4px;">
+          <div>
+            <div class="settings-label">타이핑 · 옹알 모션</div>
+            <div class="settings-sub">말풍선 한 글자씩 출력 &amp; 흔들림</div>
+          </div>
+          <div class="toggle-group">
+            <button class="toggle-opt ${state.typeEffect !== false ? 'active' : ''}" id="toggleTypeOn">켜기</button>
+            <button class="toggle-opt ${state.typeEffect === false ? 'active' : ''}" id="toggleTypeOff">끄기</button>
+          </div>
+        </div>
+        <button type="button" class="settings-action-btn" id="btnMuteAll" style="margin-top:4px;">사운드 · 모션 효과 전부 끄기</button>
+      `;
+      sheetGrid.appendChild(audioCard);
+
+      const bOn = audioCard.querySelector('#toggleBgmOn');
+      const bOff = audioCard.querySelector('#toggleBgmOff');
+      bOn.addEventListener('click', () => {
+        state.bgm = true;
+        saveState(['bgm']);
+        updateBgm();
+        bOn.classList.add('active');
+        bOff.classList.remove('active');
+        setSpeech('배경음악 켰어! 🎵');
+      });
+      bOff.addEventListener('click', () => {
+        state.bgm = false;
+        saveState(['bgm']);
+        updateBgm();
+        bOff.classList.add('active');
+        bOn.classList.remove('active');
+        setSpeech('배경음악 껐어! 🔇');
+      });
+
+      const sOn = audioCard.querySelector('#toggleSfxOn');
+      const sOff = audioCard.querySelector('#toggleSfxOff');
+      sOn.addEventListener('click', () => {
+        state.sfx = true;
+        saveState(['sfx']);
+        sOn.classList.add('active');
+        sOff.classList.remove('active');
+        setSpeech('옹알옹알 효과음 켰어! ✨');
+      });
+      sOff.addEventListener('click', () => {
+        state.sfx = false;
+        saveState(['sfx']);
+        sOff.classList.add('active');
+        sOn.classList.remove('active');
+        setSpeech('효과음 껐어!');
+      });
+
+      const tOn = audioCard.querySelector('#toggleTypeOn');
+      const tOff = audioCard.querySelector('#toggleTypeOff');
+      tOn.addEventListener('click', () => {
+        state.typeEffect = true;
+        saveState(['typeEffect']);
+        tOn.classList.add('active');
+        tOff.classList.remove('active');
+        setSpeech('타이핑 · 옹알 모션 켰어!');
+      });
+      tOff.addEventListener('click', () => {
+        state.typeEffect = false;
+        saveState(['typeEffect']);
+        tOff.classList.add('active');
+        tOn.classList.remove('active');
+        setSpeech('타이핑 · 옹알 모션 껐어!');
+      });
+
+      audioCard.querySelector('#btnMuteAll').addEventListener('click', () => {
+        state.bgm = false;
+        state.sfx = false;
+        state.typeEffect = false;
+        saveState(['bgm', 'sfx', 'typeEffect']);
+        updateBgm();
+        bOff.classList.add('active'); bOn.classList.remove('active');
+        sOff.classList.add('active'); sOn.classList.remove('active');
+        tOff.classList.add('active'); tOn.classList.remove('active');
+        setSpeech('배경음·효과음·타이핑 모션을 모두 껐어!');
+      });
+
       const card = document.createElement('div');
       card.className = 'settings-card';
       card.innerHTML = `
@@ -2558,10 +2831,11 @@
     playCharAnim('anim-happy');
   });
 
+  updateBgm();
   if (!claimFinishedJobIfReady()) {
     render();
     if (!state.sleeping && !state.jobId && state.playerName) {
-      speech.textContent = `${state.playerName}! 나 배고프면 맛있는 거 사줄 거지?`;
+      setSpeech(`${state.playerName}! 나 배고프면 맛있는 거 사줄 거지?`);
     }
   }
   if (!state.introDone) {
