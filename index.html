@@ -1924,17 +1924,17 @@
   }
 
   const JOBS = [
-    { id: 'flyer', emoji: '📄', name: '전단지 알바', secs: 0, energy: 6, coins: 30, xp: 12, desc: '즉시 완료 · 에너지 -6 · +30코인', line: '전단지 순삭하고 30코인 벌었어! 📄' },
-    { id: 'lunch', emoji: '🏫', name: '급식실 배식 도우미', secs: 45, energy: 8, coins: 45, xp: 18, desc: '45초 방치 가능 · 에너지 -8 · +45코인', line: '반찬 넉넉히 퍼주고 시급 챙긴다 🏫' },
-    { id: 'cvs', emoji: '🏪', name: '편의점 알바', secs: 60, energy: 10, coins: 65, xp: 22, desc: '1분 방치 가능 · 에너지 -10 · +65코인', line: '편의점 출근! 1분 뒤에 시급 받아올게 🏪' },
-    { id: 'laundry', emoji: '🧺', name: '동네 빨래방 정리', secs: 120, energy: 12, coins: 100, xp: 30, desc: '2분 방치 가능 · 에너지 -12 · +100코인', line: '건조기 돌려놓고 수건 각 잡는 중 🧺' },
-    { id: 'dogwalk', emoji: '🐶', name: '강아지 산책 알바', secs: 180, energy: 16, coins: 150, xp: 40, desc: '3분 방치 가능 · 에너지 -16 · +150코인', line: '댕댕이랑 뛰고 시급 챙겨올게! 🐶' },
-    { id: 'burger', emoji: '🍔', name: '패스트푸드 알바', secs: 300, energy: 22, coins: 280, xp: 65, desc: '5분 방치 가능 · 에너지 -22 · +280코인', line: '감튀 100인분 튀기고 올게! 🍔' },
-    { id: 'cafe', emoji: '☕', name: '카페 마감 알바', secs: 420, energy: 26, coins: 420, xp: 85, desc: '7분 방치 가능 · 에너지 -26 · +420코인', line: '아아 50잔 만들고 마감 청소 간다 ☕' },
-    { id: 'delivery', emoji: '🛵', name: '동네 배달 라이더', secs: 600, energy: 30, coins: 600, xp: 110, desc: '10분 방치 가능 · 에너지 -30 · +600코인', line: '안전운전으로 대박 벌고 올게 🛵' },
-    { id: 'mascot', emoji: '🎪', name: '행사장 인형탈 알바', secs: 900, energy: 34, coins: 950, xp: 155, desc: '15분 방치 가능 · 에너지 -34 · +950코인', line: '인형탈 쓰고 애들이랑 하이파이브 중 🎪' },
-    { id: 'extra', emoji: '🎬', name: '엑스트라 단역 출연', secs: 1200, energy: 36, coins: 1250, xp: 190, desc: '20분 방치 가능 · 에너지 -36 · +1250코인', line: '지나가는 행인1 연기 대성공하고 정산받는다 🎬' },
-    { id: 'warehouse', emoji: '📦', name: '물류센터 상하차', secs: 1800, energy: 38, coins: 1500, xp: 220, desc: '30분 방치 가능 · 에너지 -38 · +1500코인', line: '허리 조심하면서 대박 정산 노린다 📦' }
+    { id: 'flyer', emoji: '📄', name: '전단지 알바', secs: 0, energy: 6, coins: 30, xp: 12, rate: 0.75, fine: 15, desc: '즉시 완료 · 성공(75%) +30코인 · 실패 -15', line: '전단지 순삭하고 30코인 벌었어! 📄', loseLine: '강풍 불어서 전단지 다 날려먹음;; 배상금 -15코인 💨' },
+    { id: 'lunch', emoji: '🏫', name: '급식실 배식 도우미', secs: 45, energy: 8, coins: 45, xp: 18, rate: 0.8, fine: 20, desc: '45초 · 성공(80%) +45코인 · 실패 -20', line: '반찬 넉넉히 퍼주고 시급 챙긴다 🏫', loseLine: '국통 엎어서 시급 짤리고 변상 -20코인 🍲' },
+    { id: 'cvs', emoji: '🏪', name: '편의점 알바', secs: 60, energy: 10, coins: 65, xp: 22, rate: 0.75, fine: 25, desc: '1분 · 성공(75%) +65코인 · 실패 -25', line: '편의점 출근! 1분 뒤에 시급 받아올게 🏪', loseLine: '포스기 시재 빵꾸 나서 월급에서 깎임 -25코인 🏪' },
+    { id: 'laundry', emoji: '🧺', name: '동네 빨래방 정리', secs: 120, energy: 12, coins: 100, xp: 30, rate: 0.75, fine: 35, desc: '2분 · 성공(75%) +100코인 · 실패 -35', line: '건조기 돌려놓고 수건 각 잡는 중 🧺', loseLine: '흰 빨래에 빨간 양말 섞여서 변상 -35코인 🧦' },
+    { id: 'dogwalk', emoji: '🐶', name: '강아지 산책 알바', secs: 180, energy: 16, coins: 150, xp: 40, rate: 0.72, fine: 50, desc: '3분 · 성공(72%) +150코인 · 실패 -50', line: '댕댕이랑 뛰고 시급 챙겨올게! 🐶', loseLine: '강아지가 목줄 풀고 도망가서 간식 사주고 달램 -50코인 🐶' },
+    { id: 'burger', emoji: '🍔', name: '패스트푸드 알바', secs: 300, energy: 22, coins: 280, xp: 65, rate: 0.7, fine: 90, desc: '5분 · 성공(70%) +280코인 · 실패 -90', line: '감튀 100인분 튀기고 올게! 🍔', loseLine: '감튀 다 태워서 매니저한테 혼나고 -90코인 🍟' },
+    { id: 'cafe', emoji: '☕', name: '카페 마감 알바', secs: 420, energy: 26, coins: 420, xp: 85, rate: 0.7, fine: 130, desc: '7분 · 성공(70%) +420코인 · 실패 -130', line: '아아 50잔 만들고 마감 청소 간다 ☕', loseLine: '에스프레소 머신 청소하다 컵 깨트림 -130코인 ☕' },
+    { id: 'delivery', emoji: '🛵', name: '동네 배달 라이더', secs: 600, energy: 30, coins: 600, xp: 110, rate: 0.68, fine: 180, desc: '10분 · 성공(68%) +600코인 · 실패 -180', line: '안전운전으로 대박 벌고 올게 🛵', loseLine: '문 앞 오배송해서 재주문 배상 -180코인 🛵' },
+    { id: 'mascot', emoji: '🎪', name: '행사장 인형탈 알바', secs: 900, energy: 34, coins: 950, xp: 155, rate: 0.65, fine: 260, desc: '15분 · 성공(65%) +950코인 · 실패 -260', line: '인형탈 쓰고 애들이랑 하이파이브 중 🎪', loseLine: '넘어지면서 인형탈 머리 굴러가서 동심 파괴 -260코인 🎪' },
+    { id: 'extra', emoji: '🎬', name: '엑스트라 단역 출연', secs: 1200, energy: 36, coins: 1250, xp: 190, rate: 0.62, fine: 340, desc: '20분 · 성공(62%) +1250코인 · 실패 -340', line: '지나가는 행인1 연기 대성공하고 정산받는다 🎬', loseLine: '카메라 쳐다봐서 NG 10번 내고 짤림 -340코인 🎬' },
+    { id: 'warehouse', emoji: '📦', name: '물류센터 상하차', secs: 1800, energy: 38, coins: 1500, xp: 220, rate: 0.6, fine: 450, desc: '30분 · 성공(60%) +1500코인 · 실패 -450', line: '허리 조심하면서 대박 정산 노린다 📦', loseLine: '택배 분류 잘못해서 반품비 물어냄 -450코인 📦' }
   ];
 
   const TITLES = [
@@ -1947,32 +1947,32 @@
   ];
 
   const FOODS = [
-    { emoji: '🍙', name: '삼각김밥', cost: 0, hunger: 18, energy: 4, xp: 8, desc: '포만감 +18 · 무료 간식', line: '편의점 삼각김밥은 국룰이지 🍙' },
-    { emoji: '🌭', name: '편의점 핫도그', cost: 15, hunger: 22, fun: 5, xp: 10, desc: '포만감 +22 · 즐거움 +5', line: '케첩 머스타드 듬뿍 뿌려 먹음 🌭' },
-    { emoji: '🍢', name: '학원 앞 떡볶이', cost: 20, hunger: 28, fun: 8, xp: 15, desc: '포만감 +28 · 즐거움 +8', line: '매콤달콤해서 힘 난다! 🍢' },
-    { emoji: '⚡', name: '에너지 드링크', cost: 25, hunger: 5, energy: 32, xp: 14, desc: '에너지 +32 · 각성!', line: '카페인 풀충전 완료 ⚡' },
-    { emoji: '🍨', name: '탕후루 & 아이스크림', cost: 28, hunger: 12, fun: 22, xp: 16, desc: '포만감 +12 · 즐거움 +22', line: '바삭달달해서 당 충전 끝! 🍨' },
-    { emoji: '🧋', name: '흑당 버블티', cost: 30, hunger: 15, fun: 18, energy: 10, xp: 18, desc: '포만감 +15 · 즐거움 +18 · 에너지 +10', line: '타피오카 펄 쫀득하니 최고 🧋' },
-    { emoji: '🍓', name: '딸기 생크림 케이크', cost: 35, hunger: 20, fun: 24, xp: 20, desc: '포만감 +20 · 즐거움 +24', line: '달달해서 기분 확 풀린다 🍓' },
-    { emoji: '🍔', name: '수제 치즈버거', cost: 40, hunger: 40, fun: 12, energy: 8, xp: 24, desc: '포만감 +40 · 즐거움 +12', line: '와 진짜 맛있네 ㅋㅋ 최고!' },
-    { emoji: '🍜', name: '마라탕 풀토핑', cost: 60, hunger: 55, fun: 18, xp: 35, desc: '포만감 +55 · 즐거움 +18', line: '분모자랑 꿔바로우까지 완벽 🔥' },
-    { emoji: '🍕', name: '페퍼로니 피자', cost: 75, hunger: 62, fun: 22, xp: 40, desc: '포만감 +62 · 즐거움 +22', line: '치즈 쭈욱 늘어나는 거 미쳤다 🍕' },
-    { emoji: '🍗', name: '반반 치킨 한 마리', cost: 85, hunger: 70, fun: 25, energy: 10, xp: 45, desc: '포만감 +70 · 즐거움 +25 · 에너지 +10', line: '후라이드 반 양념 반은 진리 🍗' }
+    { emoji: '🍙', name: '삼각김밥', cost: 0, hunger: 18, energy: 4, xp: 8, rate: 0.8, desc: '성공(80%) 포만감 +18 · 실패 시 김 찢어짐', line: '편의점 삼각김밥은 국룰이지 🍙', loseLine: '포장 잘못 뜯어서 김 다 찢어짐 ㅠㅠ 포만감 +4' },
+    { emoji: '🌭', name: '편의점 핫도그', cost: 15, hunger: 22, fun: 5, xp: 10, rate: 0.8, desc: '성공(80%) 포만감 +22 · 실패 시 소스 튐', line: '케첩 머스타드 듬뿍 뿌려 먹음 🌭', loseLine: '한 입 베어 물다가 옷에 케첩 다 튐;; 🌭' },
+    { emoji: '🍢', name: '학원 앞 떡볶이', cost: 20, hunger: 28, fun: 8, xp: 15, rate: 0.75, desc: '성공(75%) 포만감 +28 · 실패 시 너무 매움', line: '매콤달콤해서 힘 난다! 🍢', loseLine: '오늘따라 캡사이신 폭탄이라 혀 마비됨 🔥' },
+    { emoji: '⚡', name: '에너지 드링크', cost: 25, hunger: 5, energy: 32, xp: 14, rate: 0.78, desc: '성공(78%) 에너지 +32 · 실패 시 손 떨림', line: '카페인 풀충전 완료 ⚡', loseLine: '빈속에 원샷했다가 속만 쓰리고 각성 실패 ⚡' },
+    { emoji: '🍨', name: '탕후루 & 아이스크림', cost: 28, hunger: 12, fun: 22, xp: 16, rate: 0.75, desc: '성공(75%) 즐거움 +22 · 실패 시 입천장 까짐', line: '바삭달달해서 당 충전 끝! 🍨', loseLine: '설탕 코팅에 입천장 까져서 기분 뚝 🍨' },
+    { emoji: '🧋', name: '흑당 버블티', cost: 30, hunger: 15, fun: 18, energy: 10, xp: 18, rate: 0.75, desc: '성공(75%) 포만감 +15 · 실패 시 펄 다 남음', line: '타피오카 펄 쫀득하니 최고 🧋', loseLine: '빨대 구멍 막혀서 펄 하나도 못 빨아먹음 🧋' },
+    { emoji: '🍓', name: '딸기 생크림 케이크', cost: 35, hunger: 20, fun: 24, xp: 20, rate: 0.75, desc: '성공(75%) 즐거움 +24 · 실패 시 바닥에 엎음', line: '달달해서 기분 확 풀린다 🍓', loseLine: '들고 오다 미끄러져서 딸기 바닥에 떨굼 😭' },
+    { emoji: '🍔', name: '수제 치즈버거', cost: 40, hunger: 40, fun: 12, energy: 8, xp: 24, rate: 0.72, desc: '성공(72%) 포만감 +40 · 실패 시 패티 빠짐', line: '와 진짜 맛있네 ㅋㅋ 최고!', loseLine: '먹다 패티 쏙 빠져서 냅킨 위로 추락함 🍔' },
+    { emoji: '🍜', name: '마라탕 풀토핑', cost: 60, hunger: 55, fun: 18, xp: 35, rate: 0.7, desc: '성공(70%) 포만감 +55 · 실패 시 국물 튐', line: '분모자랑 꿔바로우까지 완벽 🔥', loseLine: '마라 기름 흰 티셔츠에 정통으로 튐 💀' },
+    { emoji: '🍕', name: '페퍼로니 피자', cost: 75, hunger: 62, fun: 22, xp: 40, rate: 0.7, desc: '성공(70%) 포만감 +62 · 실패 시 식어서 옴', line: '치즈 쭈욱 늘어나는 거 미쳤다 🍕', loseLine: '배달 늦어서 치즈 다 굳어버림;; 🍕' },
+    { emoji: '🍗', name: '반반 치킨 한 마리', cost: 85, hunger: 70, fun: 25, energy: 10, xp: 45, rate: 0.68, desc: '성공(68%) 포만감 +70 · 실패 시 눅눅함', line: '후라이드 반 양념 반은 진리 🍗', loseLine: '튀김옷 다 눅눅하고 치킨무도 빠져서 옴 🍗' }
   ];
 
   const PLAYS = [
-    { emoji: '🎤', name: '코인노래방 100점', energy: 14, fun: 28, coins: 35, xp: 24, desc: '에너지 -14 · +35코인 · 즐거움 +28', line: '고음 찢었다!! 서비스 2곡 더 받음 🎤' },
-    { emoji: '🎮', name: '피시방 랭크전', energy: 16, fun: 30, coins: 30, xp: 26, desc: '에너지 -16 · +30코인 · 즐거움 +30', line: '캐리하고 연승 중!! 티어 오른다 🎮' },
-    { emoji: '🏀', name: '방과후 3대3 농구', energy: 15, fun: 26, coins: 32, xp: 24, desc: '에너지 -15 · +32코인 · 즐거움 +26', line: '버저비터 꽂고 음료수 내기 이겼다 🏀' },
-    { emoji: '📸', name: '인생네컷 찍기', energy: 6, fun: 22, coins: 15, xp: 16, desc: '에너지 -6 · +15코인 · 즐거움 +22', line: '포즈 장인 등극! 잘 나와서 뿌듯 📸' },
-    { emoji: '🛍️', name: '친구랑 쇼핑몰 구경', energy: 12, fun: 24, coins: 20, xp: 20, desc: '에너지 -12 · +20코인 · 즐거움 +24', line: '아이쇼핑만 해도 시간 순삭이네 🛍️' },
+    { emoji: '🎤', name: '코인노래방 100점', energy: 14, fun: 28, coins: 35, xp: 24, risk: { rate: 0.7, winCoins: 35, winHunger: 0, fine: 20, winLine: '고음 찢었다!! 서비스 2곡 더 받음 🎤', loseLine: '음정 다 나가서 62점 뜸;; 동전만 날림 -20코인 🎤' }, desc: '성공(70%) +35코인 · 실패 시 -20코인', line: '' },
+    { emoji: '🎮', name: '피시방 랭크전', energy: 16, fun: 30, coins: 30, xp: 26, risk: { rate: 0.65, winCoins: 30, winHunger: 0, fine: 25, winLine: '캐리하고 연승 중!! 티어 오른다 🎮', loseLine: '팀원 트롤 만나서 강등전 패배;; 피시방비 -25코인 🎮' }, desc: '성공(65%) +30코인 · 실패 시 -25코인', line: '' },
+    { emoji: '🏀', name: '방과후 3대3 농구', energy: 15, fun: 26, coins: 32, xp: 24, risk: { rate: 0.7, winCoins: 32, winHunger: 0, fine: 20, winLine: '버저비터 꽂고 음료수 내기 이겼다 🏀', loseLine: '에어볼 날리고 음료수 내가 쏨 -20코인 🏀' }, desc: '성공(70%) +32코인 · 실패 시 -20코인', line: '' },
+    { emoji: '📸', name: '인생네컷 찍기', energy: 6, fun: 22, coins: 15, xp: 16, risk: { rate: 0.75, winCoins: 15, winHunger: 0, fine: 15, winLine: '포즈 장인 등극! 잘 나와서 뿌듯 📸', loseLine: '눈 감고 찍혀서 재촬영 -15코인 📸' }, desc: '성공(75%) +15코인 · 실패 시 -15코인', line: '' },
+    { emoji: '🛍️', name: '친구랑 쇼핑몰 구경', energy: 12, fun: 24, coins: 20, xp: 20, risk: { rate: 0.7, winCoins: 20, winHunger: 0, fine: 30, winLine: '득템 세일 건지고 기분 최고! 🛍️', loseLine: '충동구매로 쓸데없는 거 삼 -30코인 🛍️' }, desc: '성공(70%) +20코인 · 실패 시 -30코인', line: '' },
     { emoji: '🍜', name: '야자 째고 컵라면', energy: 10, fun: 25, coins: 0, xp: 22, risk: { rate: 0.6, winCoins: 60, winHunger: 25, fine: 75, winLine: '담 넘어서 육개장 사발면 클리어 🍜', loseLine: '교문 앞에서 학생주임 쌤이랑 눈 마주침;; -75코인 💀' }, desc: '성공(60%) +60코인 · 실패 시 벌금 -75', line: '' },
     { emoji: '🍫', name: '동생 간식 서리', energy: 8, fun: 24, coins: 0, xp: 20, risk: { rate: 0.6, winCoins: 55, winHunger: 20, fine: 70, winLine: '몰래 빼먹기 성공!! 개꿀 🍫', loseLine: '동생한테 딱 걸려서 합의금 뜯김 💸' }, desc: '성공(60%) +55코인 · 실패 시 합의금 -70', line: '' },
     { emoji: '📱', name: '수업 중 몰래 게임', energy: 6, fun: 28, coins: 0, xp: 22, risk: { rate: 0.55, winCoins: 70, winHunger: 0, fine: 85, winLine: '안 걸리고 랭크전 이겼다 ㅋㅋ 📱', loseLine: '선생님한테 압수당하고 벌금행 🚨' }, desc: '성공(55%) +70코인 · 실패 시 벌금 -85', line: '' },
     { emoji: '🏃', name: '복도 전력질주 내기', energy: 14, fun: 26, coins: 0, xp: 22, risk: { rate: 0.55, winCoins: 55, winHunger: 0, fine: 65, winLine: '1등 찍고 간식 내기 이겼다 ㅋㅋ 🏃', loseLine: '교무실 앞 미끄러져서 복도 당번 당첨 -65코인 💀' }, desc: '성공(55%) +55코인 · 실패 시 벌금 -65', line: '' },
     { emoji: '🍦', name: '쌤 심부름하고 잔돈 킵', energy: 8, fun: 22, coins: 0, xp: 20, risk: { rate: 0.5, winCoins: 65, winHunger: 0, fine: 80, winLine: '수고비로 아이스크림 값 받았다! 🍦', loseLine: '영수증 검사에 딱 걸려서 원금+벌금 -80코인 💸' }, desc: '성공(50%) +65코인 · 실패 시 벌금 -80', line: '' },
-    { emoji: '🎱', name: '친구랑 볼링 한 판', energy: 18, fun: 30, coins: 40, xp: 28, desc: '에너지 -18 · +40코인 · 즐거움 +30', line: '터키 치고 내기 이겼다 ㅋㅋ 🎱' },
-    { emoji: '🌙', name: '동네 밤마실 산책', energy: 10, fun: 20, coins: 20, xp: 18, desc: '에너지 -10 · +20코인 · 즐거움 +20', line: '바람 쐬니까 기분 확 트인다 🌙' }
+    { emoji: '🎱', name: '친구랑 볼링 한 판', energy: 18, fun: 30, coins: 40, xp: 28, risk: { rate: 0.68, winCoins: 40, winHunger: 0, fine: 30, winLine: '터키 치고 내기 이겼다 ㅋㅋ 🎱', loseLine: '계속 또랑으로 빠져서 게임비 내가 다 냄 -30코인 🎱' }, desc: '성공(68%) +40코인 · 실패 시 -30코인', line: '' },
+    { emoji: '🌙', name: '동네 밤마실 산책', energy: 10, fun: 20, coins: 20, xp: 18, risk: { rate: 0.8, winCoins: 20, winHunger: 0, fine: 15, winLine: '바람 쐬니까 기분 확 트인다 🌙', loseLine: '갑자기 소나기 쏟아져서 편의점 우산 삼 -15코인 ☔' }, desc: '성공(80%) +20코인 · 실패 시 -15코인', line: '' }
   ];
 
   const PET_LINES = [
@@ -2067,14 +2067,14 @@
   const valEnergy = document.getElementById('valEnergy');
 
   const STUDIES = [
-    { emoji: '📐', name: '수학 문제집 풀기', energy: 12, fun: -6, coins: 25, xp: 50, desc: '에너지 -12 · XP +50 · +25코인', line: '오늘 할당량 깔끔하게 다 풀었다! 📐' },
-    { emoji: '📖', name: '영단어 50개 암기', energy: 8, fun: -4, coins: 18, xp: 35, desc: '에너지 -8 · XP +35 · +18코인', line: '단어 외우니까 뇌가 커지는 기분 📖' },
-    { emoji: '🔬', name: '과학 실험 보고서', energy: 14, fun: -5, coins: 32, xp: 58, desc: '에너지 -14 · XP +58 · +32코인', line: '그래프랑 결론까지 깔끔하게 완성! 🔬' },
-    { emoji: '🌏', name: '한국사 연표 정리', energy: 10, fun: -4, coins: 22, xp: 42, desc: '에너지 -10 · XP +42 · +22코인', line: '왕 이름이랑 연도 머리에 쏙 박힘 🌏' },
-    { emoji: '🗣️', name: '영어 말하기 수행 연습', energy: 9, fun: -3, coins: 20, xp: 38, desc: '에너지 -9 · XP +38 · +20코인', line: '발음 굴리기 완료! 자신감 붙었다 🗣️' },
-    { emoji: '📝', name: '시험 10분 전 벼락치기', energy: 16, fun: -8, coins: 45, xp: 70, desc: '에너지 -16 · XP +70 · +45코인', line: '아드레날린 폭발! 방금 본 거 시험에 다 나옴 📝' },
-    { emoji: '📚', name: '스터디카페 3시간 컷', energy: 20, fun: -8, coins: 55, xp: 80, desc: '에너지 -20 · XP +80 · +55코인', line: '백색소음 들으면서 3시간 풀집중 완료 📚' },
-    { emoji: '🏫', name: '수행평가 밤샘 마감', energy: 22, fun: -10, coins: 60, xp: 85, desc: '에너지 -22 · XP +85 · +60코인', line: '제출 마감 1분 전 세이브!! 🏫' },
+    { emoji: '📐', name: '수학 문제집 풀기', energy: 12, fun: -6, coins: 25, xp: 50, risk: { rate: 0.75, winCoins: 25, fine: 10, winLine: '오늘 할당량 깔끔하게 다 풀었다! 📐', loseLine: '답지 베끼려다 딴 페이지 풀어서 멘붕 -10코인 📐' }, desc: '성공(75%) XP+50 +25코인 · 실패 -10', line: '' },
+    { emoji: '📖', name: '영단어 50개 암기', energy: 8, fun: -4, coins: 18, xp: 35, risk: { rate: 0.8, winCoins: 18, fine: 8, winLine: '단어 외우니까 뇌가 커지는 기분 📖', loseLine: '10개 외우고 앞단어 다 까먹음;; -8코인 📖' }, desc: '성공(80%) XP+35 +18코인 · 실패 -8', line: '' },
+    { emoji: '🔬', name: '과학 실험 보고서', energy: 14, fun: -5, coins: 32, xp: 58, risk: { rate: 0.72, winCoins: 32, fine: 15, winLine: '그래프랑 결론까지 깔끔하게 완성! 🔬', loseLine: '저장 안 하고 창 닫아서 절반 날아감 -15코인 🔬' }, desc: '성공(72%) XP+58 +32코인 · 실패 -15', line: '' },
+    { emoji: '🌏', name: '한국사 연표 정리', energy: 10, fun: -4, coins: 22, xp: 42, risk: { rate: 0.75, winCoins: 22, fine: 10, winLine: '왕 이름이랑 연도 머리에 쏙 박힘 🌏', loseLine: '순서 다 헷갈려서 백지됨;; -10코인 🌏' }, desc: '성공(75%) XP+42 +22코인 · 실패 -10', line: '' },
+    { emoji: '🗣️', name: '영어 말하기 수행 연습', energy: 9, fun: -3, coins: 20, xp: 38, risk: { rate: 0.75, winCoins: 20, fine: 10, winLine: '발음 굴리기 완료! 자신감 붙었다 🗣️', loseLine: '긴장해서 혀 꼬이고 대본 까먹음 -10코인 🗣️' }, desc: '성공(75%) XP+38 +20코인 · 실패 -10', line: '' },
+    { emoji: '📝', name: '시험 10분 전 벼락치기', energy: 16, fun: -8, coins: 45, xp: 70, risk: { rate: 0.65, winCoins: 45, fine: 25, winLine: '아드레날린 폭발! 방금 본 거 시험에 다 나옴 📝', loseLine: '시험 범위 잘못 알아서 딴 단원 외움;; -25코인 📝' }, desc: '성공(65%) XP+70 +45코인 · 실패 -25', line: '' },
+    { emoji: '📚', name: '스터디카페 3시간 컷', energy: 20, fun: -8, coins: 55, xp: 80, risk: { rate: 0.68, winCoins: 55, fine: 30, winLine: '백색소음 들으면서 3시간 풀집중 완료 📚', loseLine: '자리 잡자마자 2시간 내내 폰만 보다 나옴 -30코인 📚' }, desc: '성공(68%) XP+80 +55코인 · 실패 -30', line: '' },
+    { emoji: '🏫', name: '수행평가 밤샘 마감', energy: 22, fun: -10, coins: 60, xp: 85, risk: { rate: 0.62, winCoins: 60, fine: 35, winLine: '제출 마감 1분 전 세이브!! 🏫', loseLine: '새벽 3시에 뻗어서 마감 시간 놓침;; -35코인 🏫' }, desc: '성공(62%) XP+85 +60코인 · 실패 -35', line: '' },
     { emoji: '✏️', name: '친구 숙제 배껴쓰기', energy: 4, fun: 8, coins: 0, xp: 25, risk: { rate: 0.5, winCoins: 40, winHunger: 0, fine: 55, winLine: '감쪽같이 내 글씨로 바꿔 제출 성공! ✏️', loseLine: '오타까지 똑같이 베껴서 0점 처리 -55코인 💀' }, desc: '성공(50%) +40코인 · 실패 시 -55코인', line: '' },
     { emoji: '😴', name: '수업 중 턱 괴고 꿀잠', energy: 0, fun: 16, coins: 0, xp: 15, risk: { rate: 0.5, winCoins: 35, winHunger: 0, fine: 50, winLine: '완벽한 자세로 20분 꿀잠 성공 😴', loseLine: '쌤 분필에 이마 맞고 일어남;; -50코인 💥' }, desc: '성공(50%) +35코인 · 실패 시 분필 맞고 -50', line: '' },
     { emoji: '🫣', name: '책 펴고 몰래 딴짓', energy: 6, fun: 26, coins: 0, xp: 20, risk: { rate: 0.55, winCoins: 50, winHunger: 0, fine: 60, winLine: '안 걸리고 몰래 놀기 성공! 개꿀 🫣', loseLine: '책만 펴놓은 거 딱 걸려서 용돈 압수 -60코인 😭' }, desc: '성공(55%) +50코인 · 실패 시 -60코인', line: '' }
@@ -2938,15 +2938,25 @@
     const job = JOBS.find(j => j.id === state.jobId);
     const earned = job ? job.coins : 50;
     const gainXp = job ? job.xp : 20;
-    state.coins += earned;
+    const win = Math.random() < (job && job.rate ? job.rate : 0.75);
     state.actions += 1;
     state.jobId = '';
     state.jobEnd = 0;
-    addXP(gainXp);
-    playCharAnim('anim-happy');
-    spawnParticle(`🪙 +${earned}`, '#16a34a', 0, -10);
-    setSpeech(`${pName()}${job ? job.name : '알바'} 끝! 시급 +${earned}코인 정산 완료 💰`);
-    saveState(['lv', 'xp', 'coins', 'actions', 'jobId', 'jobEnd']);
+    if (win) {
+      state.coins += earned;
+      addXP(gainXp);
+      playCharAnim('anim-happy');
+      spawnParticle(`🪙 +${earned}`, '#16a34a', 0, -10);
+      setSpeech(`${pName()}${job ? job.name : '알바'} 성공! 시급 +${earned}코인 정산 완료 💰`);
+    } else {
+      const fine = job && job.fine ? job.fine : 25;
+      state.coins -= fine;
+      state.fun = clamp(state.fun - 8, 0, 100);
+      playCharAnim('anim-shake');
+      spawnParticle(`🚨 실패 -${fine}`, '#ff3b30', 0, -10);
+      setSpeech(job && job.loseLine ? job.loseLine : `알바 망해서 벌금 -${fine}코인 물었어 ㅠㅠ`);
+    }
+    saveState(['lv', 'xp', 'coins', 'fun', 'actions', 'jobId', 'jobEnd']);
     render();
     return true;
   }
@@ -2960,14 +2970,24 @@
     wakeUpIfSleeping();
     state.energy = clamp(state.energy - item.energy, 0, 100);
     if (item.secs === 0) {
-      state.coins += item.coins;
+      const win = Math.random() < (item.rate || 0.75);
       state.actions += 1;
-      addXP(item.xp);
       closeSheet();
-      playCharAnim('anim-happy');
-      spawnParticle(`🪙 +${item.coins}`, '#16a34a', 0, -5);
-      setSpeech(item.line);
-      saveState(['lv', 'xp', 'energy', 'coins', 'actions', 'sleeping']);
+      if (win) {
+        state.coins += item.coins;
+        addXP(item.xp);
+        playCharAnim('anim-happy');
+        spawnParticle(`🪙 +${item.coins}`, '#16a34a', 0, -5);
+        setSpeech(item.line);
+      } else {
+        const fine = item.fine || 15;
+        state.coins -= fine;
+        state.fun = clamp(state.fun - 6, 0, 100);
+        playCharAnim('anim-shake');
+        spawnParticle(`🚨 실패 -${fine}`, '#ff3b30', 0, -5);
+        setSpeech(item.loseLine || `전단지 실패! -${fine}코인`);
+      }
+      saveState(['lv', 'xp', 'energy', 'fun', 'coins', 'actions', 'sleeping']);
       render();
       return;
     }
@@ -2995,17 +3015,26 @@
     }
     wakeUpIfSleeping();
     state.coins -= item.cost;
-    state.hunger = clamp(state.hunger + (item.hunger || 0), 0, 100);
-    state.fun = clamp(state.fun + (item.fun || 0), 0, 100);
-    state.energy = clamp(state.energy + (item.energy || 0), 0, 100);
     state.actions += 1;
-    addXP(item.xp);
-
+    const win = Math.random() < (item.rate || 0.75);
     closeSheet();
-    const isDrink = item.name.includes('드링크') || item.emoji === '⚡';
-    playCharAnim(isDrink ? 'anim-drink' : 'anim-eat', isDrink ? 'drink' : 'food', 1450);
-    spawnParticle(`${item.emoji} +${item.hunger || item.energy}`, '#ff9500', -15, 0);
-    setSpeech(item.line);
+
+    const isDrink = item.name.includes('드링크') || item.emoji === '⚡' || item.name.includes('버블티');
+    if (win) {
+      state.hunger = clamp(state.hunger + (item.hunger || 0), 0, 100);
+      state.fun = clamp(state.fun + (item.fun || 0), 0, 100);
+      state.energy = clamp(state.energy + (item.energy || 0), 0, 100);
+      addXP(item.xp);
+      playCharAnim(isDrink ? 'anim-drink' : 'anim-eat', isDrink ? 'drink' : 'food', 1450);
+      spawnParticle(`${item.emoji} +${item.hunger || item.energy}`, '#ff9500', -15, 0);
+      setSpeech(item.line);
+    } else {
+      state.hunger = clamp(state.hunger + Math.min(4, Math.floor((item.hunger || 0) * 0.2)), 0, 100);
+      state.fun = clamp(state.fun - 6, 0, 100);
+      playCharAnim('anim-shake');
+      spawnParticle('💥 앗 실패!', '#ff3b30', -15, 0);
+      setSpeech(item.loseLine || '먹다가 사레들려서 기분만 나빠졌어 ㅠㅠ');
+    }
     saveState(['lv', 'xp', 'hunger', 'fun', 'energy', 'coins', 'actions', 'sleeping']);
     render();
   }
